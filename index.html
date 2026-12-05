@@ -1,1037 +1,2422 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paket Aktivasi & Template Awal Operasional Rumah Kos — KosinAja</title>
-    <meta name="description" content="Kit Praktis Siap Pakai untuk Merapikan Data Kamar, Booking, Kontrak Digital, dan Penagihan Kos. Standarisasi operasional kos Anda bersama KosinAja.">
+    <title>Sesi Konsultasi & Demo Privat Website Manajemen Kos Rp29.000 | KosinAja</title>
+    <meta name="description" content="Uji langsung alur pengelolaan kamar, kontrak sewa digital, verifikasi bukti transfer, hingga laporan kas kos bersama pendamping privat seharga Rp29.000 sebelum memilih paket langganan.">
 
-    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        lime: {
-                            300: '#C4F54C',
-                            400: '#B8F54A',
-                            500: '#A3E635',
-                        },
-                        dark: {
-                            900: '#111613',
-                            800: '#181E1B',
-                            700: '#232A26',
-                        }
-                    },
-                    boxShadow: {
-                        'neo': '3px 4px 0px 0px rgba(18, 22, 25, 1)',
-                        'neo-lg': '6px 8px 0px 0px rgba(18, 22, 25, 1)',
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg-canvas: #FAF6F0;
+            --bg-surface: #FFFFFF;
+            --bg-plaster: #F2EAE0;
+            --bg-courtyard: #E6F0EB;
+            --text-primary: #1F1A17;
+            --text-secondary: #4F433B;
+            --brand-green: #1E4635;
+            --brand-green-contrast: #FFFFFF;
+            --accent-cta: #B84324;
+            --accent-cta-hover: #99351A;
+            --accent-cta-text: #FFFFFF;
+            --border-subtle: #D6C9B8;
+            --border-strong: #78695B;
+            --focus-ring: #1E4635;
+            --status-warn-bg: #FBEAD1;
+            --status-warn-text: #6E3B08;
+            --status-err-bg: #FDE8E5;
+            --status-err-text: #8C2318;
+            --shadow-elevated: 0 10px 28px rgba(31, 26, 23, 0.08);
+            --radius-tag: 6px;
+            --radius-card: 12px;
+            --radius-panel: 16px;
+        }
+
+        html[data-theme="dark"] {
+            --bg-canvas: #171412;
+            --bg-surface: #221D1A;
+            --bg-plaster: #2C2521;
+            --bg-courtyard: #1C3128;
+            --text-primary: #F5EFE8;
+            --text-secondary: #CFC3B6;
+            --brand-green: #8CD1AF;
+            --brand-green-contrast: #171412;
+            --accent-cta: #E86F4B;
+            --accent-cta-hover: #F08565;
+            --accent-cta-text: #171412;
+            --border-subtle: #3D342E;
+            --border-strong: #9E8E80;
+            --focus-ring: #8CD1AF;
+            --status-warn-bg: #3A2612;
+            --status-warn-text: #FCD9A8;
+            --status-err-bg: #3B1815;
+            --status-err-text: #FCA599;
+            --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.42);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FFFFFF;
-            color: #121619;
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 1rem;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Print styles for PDF downloading */
-        @media print {
-            header, footer, .no-print, button, #setupModal, #checklistModal {
-                display: none !important;
+        h1, h2, h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            line-height: 1.2;
+            margin-top: 0;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        p {
+            margin-top: 0;
+        }
+
+        /* Base pointer affordance set once across all interactive controls */
+        a[href],
+        button:not(:disabled),
+        summary,
+        select:not(:disabled),
+        label[for],
+        input[type="checkbox"]:not(:disabled),
+        input[type="radio"]:not(:disabled),
+        [role="tab"]:not([aria-disabled="true"]) {
+            cursor: pointer;
+        }
+
+        button:disabled,
+        input:disabled,
+        select:disabled,
+        [aria-disabled="true"] {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 3px;
+        }
+
+        input, select, textarea {
+            font: inherit;
+            color: var(--text-primary);
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-tag);
+            padding: 0.65rem 0.85rem;
+            min-height: 44px;
+            width: 100%;
+            scroll-margin-bottom: 150px;
+        }
+
+        input:hover, select:hover, textarea:hover {
+            border-color: var(--text-primary);
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 1rem;
+            top: -100px;
+            background: var(--brand-green);
+            color: var(--brand-green-contrast);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-tag);
+            font-weight: 700;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 1.15rem;
+        }
+
+        /* Compact sticky header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: var(--bg-canvas);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            min-height: 68px;
+        }
+
+        .wordmark {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.4rem;
+        }
+
+        .wordmark:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.55rem 0.75rem;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: var(--radius-tag);
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-plaster);
+        }
+
+        .nav-link:active {
+            transform: translateY(1px);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 46px;
+            padding: 0.65rem 1.15rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: var(--radius-tag);
+            border: 1.5px solid transparent;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(1.5px);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-cta);
+            color: var(--accent-cta-text);
+            border-color: var(--accent-cta);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--accent-cta-hover);
+            border-color: var(--accent-cta-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--bg-plaster);
+            border-color: var(--text-primary);
+        }
+
+        .btn-courtyard {
+            background-color: var(--brand-green);
+            color: var(--brand-green-contrast);
+            border-color: var(--brand-green);
+        }
+
+        .btn-courtyard:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .theme-btn,
+        .menu-toggle {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-tag);
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.45rem 0.75rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .theme-btn:hover,
+        .menu-toggle:hover {
+            background-color: var(--bg-plaster);
+            border-color: var(--text-primary);
+        }
+
+        .theme-btn:active,
+        .menu-toggle:active {
+            transform: translateY(1px);
+        }
+
+        .header-cta-desktop {
+            display: none;
+        }
+
+        /* Mobile navigation sheet */
+        .mobile-sheet {
+            display: none;
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-strong);
+            padding: 1rem 1.15rem 1.25rem;
+        }
+
+        .mobile-sheet.is-open {
+            display: block;
+        }
+
+        .mobile-sheet-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .mobile-sheet-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.7rem 0.85rem;
+            min-height: 44px;
+            border-radius: var(--radius-tag);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-sheet-links a:hover {
+            background-color: var(--bg-plaster);
+        }
+
+        /* Identity motif: Kosan door-number plaque */
+        .door-plaque {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.7rem;
+            background-color: var(--bg-courtyard);
+            color: var(--brand-green);
+            border: 1.5px solid var(--brand-green);
+            border-radius: var(--radius-tag);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.01em;
+        }
+
+        /* Hero section: asymmetric residential split */
+        .hero-section {
+            padding: 2.25rem 0 3rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: start;
+        }
+
+        .hero-title {
+            font-size: clamp(1.95rem, 4.2vw, 3.15rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-lead {
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            color: var(--text-secondary);
+            max-width: 58ch;
+            margin-bottom: 1.5rem;
+        }
+
+        .ticket-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.85rem 1.25rem;
+            padding: 1rem 1.15rem;
+            background-color: var(--bg-plaster);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            margin-bottom: 1.5rem;
+        }
+
+        .ticket-price {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .ticket-meta {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* Interactive Kosan Board Panel */
+        .kos-board {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            box-shadow: var(--shadow-elevated);
+            overflow: hidden;
+        }
+
+        .kos-board-roof {
+            background-color: var(--bg-plaster);
+            border-bottom: 1.5px solid var(--border-strong);
+            padding: 0.9rem 1.1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+        }
+
+        .kos-board-title {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sim-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: var(--radius-tag);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+        }
+
+        .board-tabs {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.4rem;
+            padding: 0.85rem 1.1rem 0;
+            background-color: var(--bg-surface);
+        }
+
+        .board-tab {
+            min-height: 44px;
+            padding: 0.55rem 0.75rem;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-tag);
+            background-color: var(--bg-canvas);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .board-tab:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-plaster);
+        }
+
+        .board-tab[aria-selected="true"] {
+            background-color: var(--brand-green);
+            color: var(--brand-green-contrast);
+            border-color: var(--brand-green);
+        }
+
+        .state-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.75rem 1.1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.8rem;
+        }
+
+        .state-switcher-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-right: 0.2rem;
+        }
+
+        .state-chip {
+            min-height: 44px;
+            padding: 0.4rem 0.7rem;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: var(--radius-tag);
+            border: 1.5px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+        }
+
+        .state-chip:hover {
+            background-color: var(--bg-plaster);
+        }
+
+        .state-chip[aria-pressed="true"] {
+            background-color: var(--text-primary);
+            color: var(--bg-surface);
+            border-color: var(--text-primary);
+        }
+
+        .kos-board-body {
+            padding: 1.1rem;
+        }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .room-card {
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            padding: 0.9rem;
+            background-color: var(--bg-canvas);
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .room-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .room-number {
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.18rem 0.55rem;
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-tag);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.22rem 0.6rem;
+            border-radius: var(--radius-tag);
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid currentColor;
+        }
+
+        .status-ready {
+            background-color: var(--bg-courtyard);
+            color: var(--brand-green);
+        }
+
+        .status-occupied {
+            background-color: var(--bg-plaster);
+            color: var(--text-primary);
+        }
+
+        .status-warn {
+            background-color: var(--status-warn-bg);
+            color: var(--status-warn-text);
+        }
+
+        .status-err {
+            background-color: var(--status-err-bg);
+            color: var(--status-err-text);
+        }
+
+        .ui-state-box {
+            border: 1.5px dashed var(--border-strong);
+            border-radius: var(--radius-card);
+            padding: 1.35rem 1.1rem;
+            background-color: var(--bg-canvas);
+            text-align: left;
+        }
+
+        .ui-state-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .ui-state-box p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .rules-note {
+            margin-top: 0.9rem;
+            padding: 0.8rem 0.95rem;
+            background-color: var(--bg-plaster);
+            border-radius: var(--radius-tag);
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        /* Section 2: Ledger comparison (Buku Tulis vs Platform Rapi) */
+        .ledger-section {
+            padding: 3rem 0;
+            background-color: var(--bg-plaster);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-intro {
+            max-width: 66ch;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.35rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+            margin-bottom: 0;
+        }
+
+        .ledger-book {
+            display: grid;
+            grid-template-columns: 1fr;
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            overflow: hidden;
+        }
+
+        .ledger-page {
+            padding: 1.5rem 1.25rem;
+        }
+
+        .ledger-page-old {
+            background-color: var(--bg-canvas);
+            border-bottom: 1.5px solid var(--border-strong);
+        }
+
+        .ledger-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .ledger-list li {
+            padding-bottom: 0.85rem;
+            border-bottom: 1px dashed var(--border-subtle);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.95rem;
+        }
+
+        .ledger-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .ledger-mark {
+            font-weight: 700;
+            flex-shrink: 0;
+            min-width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+        }
+
+        .mark-old {
+            background-color: var(--status-err-bg);
+            color: var(--status-err-text);
+            border: 1px solid var(--status-err-text);
+        }
+
+        .mark-new {
+            background-color: var(--bg-courtyard);
+            color: var(--brand-green);
+            border: 1px solid var(--brand-green);
+        }
+
+        /* Section 3: Asymmetric 4-Agenda Walkthrough (RHYTHM 3 varied structure) */
+        .agenda-section {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .agenda-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .agenda-rail {
+            background-color: var(--bg-plaster);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            padding: 1.25rem;
+        }
+
+        .agenda-rail-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .agenda-rail-list a {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.6rem 0.75rem;
+            min-height: 44px;
+            text-decoration: none;
+            color: var(--text-primary);
+            border-radius: var(--radius-tag);
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .agenda-rail-list a:hover {
+            background-color: var(--bg-surface);
+            border-color: var(--border-strong);
+        }
+
+        .agenda-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .agenda-block {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            padding: 1.4rem 1.25rem;
+        }
+
+        .agenda-block-featured {
+            background-color: var(--bg-courtyard);
+            border-width: 2px;
+        }
+
+        .agenda-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .agenda-block h3 {
+            font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+            margin-bottom: 0.7rem;
+        }
+
+        .agenda-block p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .detail-checklist {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .detail-checklist li {
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-tag);
+            padding: 0.75rem 0.9rem;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+
+        .contract-preview {
+            margin-top: 1rem;
+            background-color: var(--bg-canvas);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            padding: 1rem;
+        }
+
+        .contract-dl {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.6rem;
+            margin: 0.65rem 0 0;
+        }
+
+        .contract-dl div {
+            padding: 0.55rem 0.7rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-tag);
+        }
+
+        .contract-dl dt {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .contract-dl dd {
+            margin: 0.15rem 0 0;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        /* Section 4: Interactive Room Mapper & Package Ledger (Not a 3-column pricing template) */
+        .mapper-section {
+            padding: 3.5rem 0;
+            background-color: var(--bg-plaster);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .mapper-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .mapper-controls,
+        .mapper-output {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            padding: 1.4rem 1.25rem;
+        }
+
+        .range-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            accent-color: var(--brand-green);
+        }
+
+        .radio-group {
+            border: none;
+            padding: 0;
+            margin: 1.15rem 0 0;
+        }
+
+        .radio-group legend {
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .radio-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.65rem 0.85rem;
+            min-height: 44px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-tag);
+            background-color: var(--bg-canvas);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .radio-label:hover {
+            background-color: var(--bg-plaster);
+        }
+
+        .radio-label input[type="radio"] {
+            width: 1.15rem;
+            height: 1.15rem;
+            min-height: auto;
+            margin: 0;
+            flex-shrink: 0;
+            accent-color: var(--brand-green);
+        }
+
+        .rec-price {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.4rem 0;
+        }
+
+        .tariff-ledger {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            overflow: hidden;
+        }
+
+        .tariff-ledger-head {
+            padding: 0.95rem 1.25rem;
+            background-color: var(--bg-canvas);
+            border-bottom: 1.5px solid var(--border-strong);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tariff-row {
+            padding: 1.1rem 1.25rem;
+            border-bottom: 1px solid var(--border-subtle);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .tariff-row:last-child {
+            border-bottom: none;
+        }
+
+        .tariff-row.is-matched {
+            background-color: var(--bg-courtyard);
+        }
+
+        .matched-tag {
+            display: none;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.18rem 0.55rem;
+            border-radius: var(--radius-tag);
+            background-color: var(--brand-green);
+            color: var(--brand-green-contrast);
+            margin-left: 0.5rem;
+        }
+
+        .tariff-row.is-matched .matched-tag {
+            display: inline-block;
+        }
+
+        /* Section 5: Specific Owner FAQ */
+        .faq-section {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .faq-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .faq-item {
+            background-color: var(--bg-surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            padding: 1rem 1.15rem;
+            min-height: 48px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary:hover {
+            background-color: var(--bg-plaster);
+        }
+
+        .faq-toggle-mark {
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1;
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-tag);
+            border: 1px solid var(--border-strong);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .faq-item[open] .faq-toggle-mark::before {
+            content: "−";
+        }
+
+        .faq-item:not([open]) .faq-toggle-mark::before {
+            content: "+";
+        }
+
+        .faq-answer {
+            padding: 0 1.15rem 1.15rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 0.9rem;
+        }
+
+        /* Section 6: Closing Receipt Pass & Inline Booking Form */
+        .booking-section {
+            padding: 3.5rem 0 4rem;
+            background-color: var(--bg-courtyard);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .receipt-card {
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            box-shadow: var(--shadow-elevated);
+            display: grid;
+            grid-template-columns: 1fr;
+            overflow: hidden;
+        }
+
+        .receipt-summary {
+            padding: 1.6rem 1.35rem;
+            background-color: var(--bg-plaster);
+            border-bottom: 1.5px dashed var(--border-strong);
+        }
+
+        .receipt-form-pane {
+            padding: 1.6rem 1.35rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .field-label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .field-error {
+            display: none;
+            margin-top: 0.35rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--status-err-text);
+            background-color: var(--status-err-bg);
+            padding: 0.35rem 0.6rem;
+            border-radius: var(--radius-tag);
+            border: 1px solid var(--status-err-text);
+        }
+
+        .field-error.is-visible {
+            display: block;
+        }
+
+        .form-feedback {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-tag);
+            background-color: var(--bg-courtyard);
+            color: var(--brand-green);
+            border: 1.5px solid var(--brand-green);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-feedback.is-visible {
+            display: block;
+        }
+
+        /* Honest compact footer (not a 4-column template) */
+        .site-footer {
+            padding: 2rem 0 2.5rem;
+            background-color: var(--bg-canvas);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Native dialog modal for quick header booking */
+        dialog.booking-dialog {
+            width: calc(100% - 1.5rem);
+            max-width: 520px;
+            border: 2px solid var(--border-strong);
+            border-radius: var(--radius-panel);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            padding: 0;
+            box-shadow: var(--shadow-elevated);
+        }
+
+        dialog.booking-dialog::backdrop {
+            background-color: rgba(23, 20, 18, 0.65);
+        }
+
+        .dialog-head {
+            padding: 1.1rem 1.25rem;
+            background-color: var(--bg-plaster);
+            border-bottom: 1.5px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .dialog-body {
+            padding: 1.25rem;
+        }
+
+        /* State 2: Tablet and small-laptop reflow (640px to 1023px) */
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.75rem;
             }
-            body {
-                background: white !important;
-                color: black !important;
+
+            .board-tabs {
+                grid-template-columns: repeat(3, 1fr);
             }
-            .page-break {
-                page-break-before: always;
+
+            .room-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .detail-checklist {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contract-dl {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .form-grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tariff-row {
+                grid-template-columns: 1.2fr 1.4fr 1fr;
+                gap: 1rem;
+            }
+
+            .footer-inner {
+                flex-direction: row;
+                align-items: center;
             }
         }
 
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+        /* State 3: Wide desktop reflow (1024px and up) */
+        @media (min-width: 1024px) {
+            .desktop-nav {
+                display: flex;
+            }
+
+            .header-cta-desktop {
+                display: inline-flex;
+            }
+
+            .menu-toggle,
+            .mobile-sheet {
+                display: none !important;
+            }
+
+            .hero-section {
+                padding: 3.5rem 0 4.25rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1.08fr 0.92fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+            .ledger-book {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .ledger-page-old {
+                border-bottom: none;
+                border-right: 1.5px solid var(--border-strong);
+            }
+
+            .ledger-page {
+                padding: 2rem 2.25rem;
+            }
+
+            .agenda-layout {
+                grid-template-columns: 300px 1fr;
+                gap: 2.5rem;
+            }
+
+            .agenda-rail {
+                position: sticky;
+                top: 92px;
+            }
+
+            .mapper-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .faq-wrap {
+                grid-template-columns: 0.85fr 1.15fr;
+                gap: 2.5rem;
+                align-items: start;
+            }
+
+            .receipt-card {
+                grid-template-columns: 0.9fr 1.1fr;
+            }
+
+            .receipt-summary {
+                border-bottom: none;
+                border-right: 1.5px dashed var(--border-strong);
+                padding: 2.25rem 2rem;
+            }
+
+            .receipt-form-pane {
+                padding: 2.25rem 2rem;
+            }
         }
-        ::-webkit-scrollbar-track {
-            background: #F4F4F5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D4D4D8;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #A1A1AA;
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
         }
     </style>
 </head>
-<body class="selection:bg-lime-300 selection:text-neutral-900">
+<body>
+    <a href="#konten-utama" class="skip-link">Langsung ke isi utama</a>
 
-    <!-- NAVBAR (Matches KosinAja brand styling) -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-2.5 group">
-                <svg class="w-6 h-6 text-neutral-900" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0L14.7 9.3L24 12L14.7 14.7L12 24L9.3 14.7L0 12L9.3 9.3L12 0Z" />
-                </svg>
-                <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-neutral-900">KosinAja</span>
-            </a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#beranda" class="wordmark">KosinAja</a>
 
-            <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center gap-8 text-[15px] font-semibold text-neutral-700">
-                <a href="#kenapa-terstruktur" class="hover:text-neutral-950 transition-colors">Kenapa Terstruktur</a>
-                <a href="#template-kamar" class="hover:text-neutral-950 transition-colors">Template Kamar</a>
-                <a href="#sop-kontrak" class="hover:text-neutral-950 transition-colors">SOP & Kontrak</a>
-                <a href="#penagihan-pengaduan" class="hover:text-neutral-950 transition-colors">Penagihan & Aduan</a>
-                <a href="#langkah-selanjutnya" class="hover:text-neutral-950 transition-colors">Langkah Selanjutnya</a>
+            <nav class="desktop-nav" aria-label="Navigasi utama">
+                <a href="#masalah-harian" class="nav-link">Kenapa Coba Dulu</a>
+                <a href="#empat-agenda" class="nav-link">Isi Sesi Demo</a>
+                <a href="#hitung-paket" class="nav-link">Peta Paket Kamar</a>
+                <a href="#tanya-jawab" class="nav-link">Tanya Jawab</a>
             </nav>
 
-            <!-- CTA Button -->
-            <div class="flex items-center gap-3">
-                <button onclick="window.print()" class="hidden lg:inline-flex items-center justify-center px-4 py-2.5 rounded-xl border-2 border-neutral-900 bg-white hover:bg-neutral-900 hover:text-white text-neutral-900 font-bold text-sm transition-all">
-                    Baca Panduan Lengkap
-                </button>
-                <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20konsultasi%20seputar%20Paket%20Aktivasi%20%26%20Template%20Operasional%20Rumah%20Kos." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-lime-400 hover:bg-lime-300 text-neutral-900 border-2 border-neutral-900 font-extrabold text-sm transition-all shadow-neo">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.397-12.416C6.474 2 2 6.474 2 12.031c0 1.956.564 3.784 1.542 5.334L2 22l4.787-1.493a9.98 9.98 0 0 0 5.244 1.524h.005c5.552 0 10.026-4.474 10.026-10.031 0-5.557-4.474-10.031-10.031-10.031z"/>
+            <div class="header-actions">
+                <button type="button" id="themeToggle" class="theme-btn" aria-label="Ubah ke mode malam" aria-pressed="false">
+                    <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none;">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
                     </svg>
-                    <span>Hubungi WA</span>
-                </a>
+                    <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span id="themeLabel">Malam</span>
+                </button>
+
+                <button type="button" class="btn btn-primary header-cta-desktop" id="openDialogHeaderBtn">
+                    Jadwalkan Sesi Rp29.000
+                </button>
+
+                <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="menuMobile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                    <span>Menu</span>
+                </button>
             </div>
         </div>
+
+        <nav id="menuMobile" class="mobile-sheet" aria-label="Menu seluler">
+            <div class="mobile-sheet-links">
+                <a href="#masalah-harian" class="mobile-nav-item">Kenapa Coba Dulu</a>
+                <a href="#empat-agenda" class="mobile-nav-item">Isi Sesi Demo</a>
+                <a href="#hitung-paket" class="mobile-nav-item">Peta Paket Kamar</a>
+                <a href="#tanya-jawab" class="mobile-nav-item">Tanya Jawab</a>
+            </div>
+            <a href="#daftar-sesi" class="btn btn-primary mobile-nav-item" style="width:100%;">
+                Jadwalkan Sesi Privat Rp29.000
+            </a>
+        </nav>
     </header>
 
-    <main>
-        <!-- HERO SECTION (Identical design composition to the reference image) -->
-        <section class="relative bg-white pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden border-b border-neutral-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                    
-                    <!-- Left Hero Copy -->
-                    <div class="lg:col-span-7">
-                        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-neutral-900 tracking-tight leading-[1.12]">
-                            Paket Aktivasi & Template Awal Operasional Rumah Kos
-                        </h1>
-
-                        <p class="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl mt-6">
-                            Kit Praktis Siap Pakai untuk Merapikan Data Kamar, Booking, Kontrak Digital, dan Penagihan Kos dalam Satu Alur Terintegrasi.
-                        </p>
-
-                        <!-- Action Buttons (Matches the image buttons) -->
-                        <div class="flex flex-wrap items-center gap-4 mt-8">
-                            <button onclick="window.print()" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-sm sm:text-base shadow-sm transition-all gap-2">
-                                <svg class="w-4 h-4 text-lime-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                </svg>
-                                <span>Unduh Panduan (PDF)</span>
-                            </button>
-
-                            <button onclick="openChecklistModal()" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border-2 border-neutral-900 bg-white hover:bg-neutral-50 text-neutral-900 font-bold text-sm sm:text-base transition-all">
-                                Isi Checklist Kesiapan Kos
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Right Illustration (Clean vector reconstruction matching the reference image) -->
-                    <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                        <div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
-                            
-                            <!-- Dashed elliptical orbit ring -->
-                            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 420 420" fill="none">
-                                <ellipse cx="210" cy="210" rx="195" ry="78" transform="rotate(-15 210 210)" stroke="#18181B" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.85" />
-                            </svg>
-
-                            <!-- Top-right dark badge with 3 lime horizontal lines (menu icon) -->
-                            <div class="absolute top-10 right-4 w-12 h-12 rounded-full bg-neutral-900 border-2 border-neutral-900 flex flex-col items-center justify-center gap-1 shadow-sm z-20">
-                                <span class="w-4 h-0.5 bg-lime-400 rounded-full"></span>
-                                <span class="w-4 h-0.5 bg-lime-400 rounded-full"></span>
-                                <span class="w-4 h-0.5 bg-lime-400 rounded-full"></span>
-                            </div>
-
-                            <!-- Right-upper lime checkmark badge -->
-                            <div class="absolute top-28 right-0 w-11 h-11 rounded-full bg-lime-400 border-2 border-neutral-900 flex items-center justify-center z-20 shadow-sm">
-                                <svg class="w-5 h-5 text-neutral-900 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                            </div>
-
-                            <!-- Middle-right dark exclamation badge -->
-                            <div class="absolute bottom-28 right-2 w-10 h-10 rounded-full bg-neutral-900 border-2 border-neutral-900 flex items-center justify-center text-white font-extrabold text-base z-20 shadow-sm">
-                                !
-                            </div>
-
-                            <!-- Bottom-right lime checkmark badge -->
-                            <div class="absolute bottom-10 right-14 w-11 h-11 rounded-full bg-lime-400 border-2 border-neutral-900 flex items-center justify-center z-20 shadow-sm">
-                                <svg class="w-5 h-5 text-neutral-900 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                            </div>
-
-                            <!-- Small floating lime dot -->
-                            <div class="absolute bottom-20 right-28 w-3 h-3 rounded-full bg-lime-400 border border-neutral-900 z-10"></div>
-
-                            <!-- Floating black sparkles on left and bottom left -->
-                            <div class="absolute top-20 left-10 text-neutral-900 text-xl font-bold">
-                                ✦
-                            </div>
-                            <div class="absolute bottom-14 left-8 text-neutral-900 text-2xl font-bold">
-                                ✦
-                            </div>
-
-                            <!-- Main Device / Card Container -->
-                            <div class="relative w-[270px] sm:w-[290px] rounded-[32px] border-[3px] border-neutral-900 bg-white overflow-hidden shadow-neo-lg z-10">
-                                <!-- Device Header (Lime Green with dots) -->
-                                <div class="bg-lime-400 px-5 pt-3.5 pb-4 border-b-2 border-neutral-900">
-                                    <div class="flex items-center gap-2 mb-3">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-neutral-900"></span>
-                                        <span class="w-2.5 h-2.5 rounded-full bg-neutral-900"></span>
-                                        <span class="w-2.5 h-2.5 rounded-full bg-neutral-900"></span>
-                                    </div>
-                                    <!-- Two cards inside lime header -->
-                                    <div class="grid grid-cols-2 gap-2.5">
-                                        <!-- Left white card -->
-                                        <div class="bg-white rounded-xl border-2 border-neutral-900 p-2.5 flex flex-col justify-center gap-1.5 h-14">
-                                            <div class="w-7 h-1.5 bg-neutral-900 rounded-full"></div>
-                                            <div class="w-12 h-1 bg-neutral-400 rounded-full"></div>
-                                        </div>
-                                        <!-- Right black card -->
-                                        <div class="bg-neutral-900 rounded-xl border-2 border-neutral-900 p-2.5 flex flex-col justify-center gap-1.5 h-14">
-                                            <div class="w-7 h-1.5 bg-lime-400 rounded-full"></div>
-                                            <div class="w-10 h-1 bg-neutral-600 rounded-full"></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Device Body (White area with wide lime check card) -->
-                                <div class="p-4 bg-white">
-                                    <div class="bg-lime-400 rounded-2xl border-2 border-neutral-900 p-3.5 flex items-center gap-3">
-                                        <div class="w-7 h-7 rounded-full bg-neutral-900 flex items-center justify-center shrink-0">
-                                            <svg class="w-4 h-4 text-lime-400 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                            </svg>
-                                        </div>
-                                        <div class="space-y-1">
-                                            <div class="w-20 h-1.5 bg-neutral-900 rounded-full"></div>
-                                            <div class="w-14 h-1 bg-neutral-800 rounded-full opacity-60"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN 1: ISI PAKET STARTER ANDA -->
-        <section id="kenapa-terstruktur" class="py-16 sm:py-20 bg-neutral-50/60 border-b border-neutral-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="max-w-3xl mb-12">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-400 border border-neutral-900 text-xs font-bold text-neutral-900 mb-4">
-                        <span>✦ BAGIAN 1</span>
-                        <span>•</span>
-                        <span>FONDASI DATA AWAL</span>
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
-                        Bagian 1: Isi Paket Starter Anda
-                    </h2>
-                    <p class="text-base sm:text-lg text-neutral-700 leading-relaxed mt-4">
-                        Paket ini dirancang khusus bagi pemilik dan pengelola kos yang ingin langsung menata seluruh data operasionalnya secara rapi sebelum atau saat mengaktifkan sistem manajemen rumah kos. Dengan template starter ini, Anda dapat membakukan standar pelayanan, mempercepat proses administrasi harian, serta menyiapkan fondasi data yang matang untuk digitalisasi penuh.
-                    </p>
-                </div>
-
-                <!-- 3 Key Value Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-2xl p-7 border-2 border-neutral-900 shadow-neo transition-transform hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-lime-400 border-2 border-neutral-900 flex items-center justify-center font-mono font-bold text-lg mb-5">
-                            01
-                        </div>
-                        <h3 class="text-xl font-bold text-neutral-900 mb-2">Membakukan Standar Pelayanan</h3>
-                        <p class="text-sm text-neutral-600 leading-relaxed">
-                            Menciptakan aturan yang seragam dan transparan bagi seluruh penghuni, mencegah kesalahpahaman, serta menaikkan kelas kos Anda.
-                        </p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-7 border-2 border-neutral-900 shadow-neo transition-transform hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-neutral-900 text-lime-400 border-2 border-neutral-900 flex items-center justify-center font-mono font-bold text-lg mb-5">
-                            02
-                        </div>
-                        <h3 class="text-xl font-bold text-neutral-900 mb-2">Mempercepat Administrasi Harian</h3>
-                        <p class="text-sm text-neutral-600 leading-relaxed">
-                            Tidak perlu lagi rekap catatan manual atau mencari dokumen kontrak sewa yang terselip saat ada pergantian atau penagihan kamar.
-                        </p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-7 border-2 border-neutral-900 shadow-neo transition-transform hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-lime-400 border-2 border-neutral-900 flex items-center justify-center font-mono font-bold text-lg mb-5">
-                            03
-                        </div>
-                        <h3 class="text-xl font-bold text-neutral-900 mb-2">Fondasi Digitalisasi Penuh</h3>
-                        <p class="text-sm text-neutral-600 leading-relaxed">
-                            Format data yang telah terstruktur rapi memudahkan integrasi langsung ke sistem aplikasi kos modern tanpa perlu input ulang dari nol.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- BAGIAN 2: TEMPLATE 1 — DAFTAR KAMAR, FASILITAS & PERATURAN KOS -->
-        <section id="template-kamar" class="py-16 sm:py-24 bg-white border-b border-neutral-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="max-w-3xl mb-12">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-400 border border-neutral-900 text-xs font-bold text-neutral-900 mb-4">
-                        <span>✦ BAGIAN 2</span>
-                        <span>•</span>
-                        <span>TEMPLATE 1</span>
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
-                        Bagian 2: Template 1 — Daftar Kamar, Fasilitas & Peraturan Kos
-                    </h2>
-                    <p class="text-neutral-600 text-base mt-2">
-                        Standar inventaris kamar, spesifikasi fasilitas, tarif bulanan, dan pedoman tata tertib hunian.
-                    </p>
-                </div>
-
-                <!-- Structured Table (Exact content from PDF) -->
-                <div class="bg-white rounded-2xl border-2 border-neutral-900 shadow-neo overflow-hidden mb-12">
-                    <div class="bg-neutral-900 px-6 py-4 flex items-center justify-between">
-                        <span class="font-mono text-xs font-bold uppercase tracking-wider text-lime-400">Daftar Kamar & Fasilitas Kos</span>
-                        <span class="text-xs text-neutral-300">Format Starter Siap Pakai</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="border-b-2 border-neutral-900 bg-neutral-50 text-xs font-mono font-bold uppercase text-neutral-800">
-                                    <th class="py-3.5 px-6">Kode Kamar</th>
-                                    <th class="py-3.5 px-6">Tipe & Fasilitas</th>
-                                    <th class="py-3.5 px-6">Harga Sewa / Bulan</th>
-                                    <th class="py-3.5 px-6">Status Hunian</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y border-b border-neutral-200 text-sm">
-                                <tr class="hover:bg-neutral-50/80 transition-colors">
-                                    <td class="py-4 px-6 font-mono font-bold text-neutral-900">K-01</td>
-                                    <td class="py-4 px-6 text-neutral-800 font-medium">
-                                        Deluxe <span class="text-neutral-500 font-normal">(AC, Kamar Mandi Dalam, Kasur Queen, Meja Kerja)</span>
-                                    </td>
-                                    <td class="py-4 px-6 font-mono font-semibold text-neutral-900">Rp1.800.000</td>
-                                    <td class="py-4 px-6">
-                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-lime-400 text-neutral-900 border border-neutral-900">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-neutral-900"></span>
-                                            Terisi
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-neutral-50/80 transition-colors">
-                                    <td class="py-4 px-6 font-mono font-bold text-neutral-900">K-02</td>
-                                    <td class="py-4 px-6 text-neutral-800 font-medium">
-                                        Standard <span class="text-neutral-500 font-normal">(Kipas Angin, Kamar Mandi Luar, Kasur Single)</span>
-                                    </td>
-                                    <td class="py-4 px-6 font-mono font-semibold text-neutral-900">Rp1.000.000</td>
-                                    <td class="py-4 px-6">
-                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 border border-neutral-300">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
-                                            Kosong
-                                        </span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Contoh Peraturan Kos Standar (Exact content from PDF) -->
-                <div class="bg-neutral-50 rounded-2xl p-6 sm:p-8 border-2 border-neutral-900 shadow-neo">
-                    <div class="flex items-center gap-2.5 mb-6">
-                        <span class="w-3 h-3 rounded-full bg-neutral-900"></span>
-                        <h3 class="text-xl sm:text-2xl font-bold text-neutral-900">Contoh Peraturan Kos Standar</h3>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        
-                        <!-- Poin 1 -->
-                        <div class="bg-white rounded-xl p-5 border border-neutral-200">
-                            <div class="flex items-start gap-3">
-                                <div class="w-7 h-7 rounded-lg bg-lime-400 border border-neutral-900 flex items-center justify-center shrink-0 mt-0.5">
-                                    <span class="text-xs font-bold text-neutral-900">1</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-neutral-900 text-sm sm:text-base mb-1.5">Jam Berkunjung & Tamu</h4>
-                                    <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                        Tamu maksimal berkunjung hingga pukul 22.00 WIB dan wajib melapor ke pengelola atau mencatat di buku tamu. Tamu lawan jenis dilarang masuk ke dalam kamar privat.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Poin 2 -->
-                        <div class="bg-white rounded-xl p-5 border border-neutral-200">
-                            <div class="flex items-start gap-3">
-                                <div class="w-7 h-7 rounded-lg bg-lime-400 border border-neutral-900 flex items-center justify-center shrink-0 mt-0.5">
-                                    <span class="text-xs font-bold text-neutral-900">2</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-neutral-900 text-sm sm:text-base mb-1.5">Kebersihan Area Bersama</h4>
-                                    <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                        Seluruh penghuni wajib menjaga kebersihan dapur, area jemur, dan ruang santai bersama. Sampah pribadi harus dibuang pada tempat sampah utama yang disediakan.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Poin 3 -->
-                        <div class="bg-white rounded-xl p-5 border border-neutral-200">
-                            <div class="flex items-start gap-3">
-                                <div class="w-7 h-7 rounded-lg bg-lime-400 border border-neutral-900 flex items-center justify-center shrink-0 mt-0.5">
-                                    <span class="text-xs font-bold text-neutral-900">3</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-neutral-900 text-sm sm:text-base mb-1.5">Pembayaran Tepat Waktu</h4>
-                                    <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                        Pembayaran sewa bulanan wajib dilakukan paling lambat pada tanggal jatuh tempo sesuai kesepakatan kontrak sewa.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Poin 4 -->
-                        <div class="bg-white rounded-xl p-5 border border-neutral-200">
-                            <div class="flex items-start gap-3">
-                                <div class="w-7 h-7 rounded-lg bg-lime-400 border border-neutral-900 flex items-center justify-center shrink-0 mt-0.5">
-                                    <span class="text-xs font-bold text-neutral-900">4</span>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-neutral-900 text-sm sm:text-base mb-1.5">Kenyamanan & Kebijakan Khusus</h4>
-                                    <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                        Dilarang membawa hewan peliharaan, merokok di dalam kamar ber-AC, serta membuat kegaduhan yang mengganggu penghuni lain.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- BAGIAN 3: TEMPLATE 2 — SOP PERSETUJUAN BOOKING & FORMAT KONTRAK SEWA DIGITAL -->
-        <section id="sop-kontrak" class="py-16 sm:py-24 bg-neutral-50/60 border-b border-neutral-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="max-w-3xl mb-12">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-400 border border-neutral-900 text-xs font-bold text-neutral-900 mb-4">
-                        <span>✦ BAGIAN 3</span>
-                        <span>•</span>
-                        <span>TEMPLATE 2</span>
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
-                        Bagian 3: Template 2 — SOP Persetujuan Booking & Format Kontrak Sewa Digital
-                    </h2>
-                    <p class="text-neutral-600 text-base mt-2">
-                        Alur persetujuan sewa sistematis dan klausul hukum standar untuk menjamin kepastian kedua belah pihak.
-                    </p>
-                </div>
-
-                <!-- 1. Alur Singkat Persetujuan Booking -->
-                <div class="mb-14">
-                    <h3 class="text-xl sm:text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-2.5">
-                        <span class="font-mono text-sm px-2.5 py-1 rounded bg-neutral-900 text-white">01</span>
-                        <span>1. Alur Singkat Persetujuan Booking</span>
-                    </h3>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-                        <!-- Step 1 -->
-                        <div class="bg-white rounded-2xl p-6 border-2 border-neutral-900 shadow-neo flex flex-col justify-between">
-                            <div>
-                                <div class="w-10 h-10 rounded-xl bg-lime-400 border border-neutral-900 flex items-center justify-center font-mono font-bold text-base mb-4">
-                                    1
-                                </div>
-                                <h4 class="text-lg font-bold text-neutral-900 mb-2">Pengajuan Sewa</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Calon penghuni mengajukan sewa kamar secara online/offline dan melengkapi pembuatan akun profil penghuni.
-                                </p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-neutral-100 font-mono text-[11px] text-neutral-400">
-                                Langkah #1 • Form Identitas
-                            </div>
-                        </div>
-
-                        <!-- Step 2 -->
-                        <div class="bg-white rounded-2xl p-6 border-2 border-neutral-900 shadow-neo flex flex-col justify-between">
-                            <div>
-                                <div class="w-10 h-10 rounded-xl bg-neutral-900 text-white border border-neutral-900 flex items-center justify-center font-mono font-bold text-base mb-4">
-                                    2
-                                </div>
-                                <h4 class="text-lg font-bold text-neutral-900 mb-2">Verifikasi Admin</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Admin Kos mengecek ketersediaan kamar, melakukan verifikasi data calon penghuni, lalu menyetujui atau menolak permohonan booking.
-                                </p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-neutral-100 font-mono text-[11px] text-neutral-400">
-                                Langkah #2 • Validasi & Approval
-                            </div>
-                        </div>
-
-                        <!-- Step 3 -->
-                        <div class="bg-white rounded-2xl p-6 border-2 border-neutral-900 shadow-neo flex flex-col justify-between">
-                            <div>
-                                <div class="w-10 h-10 rounded-xl bg-lime-400 border border-neutral-900 flex items-center justify-center font-mono font-bold text-base mb-4">
-                                    3
-                                </div>
-                                <h4 class="text-lg font-bold text-neutral-900 mb-2">Penerbitan Kontrak</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Jika booking disetujui, data penghuni secara otomatis dicatat ke database dan dokumen kontrak sewa digital diterbitkan untuk ditandatangani.
-                                </p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-neutral-100 font-mono text-[11px] text-neutral-400">
-                                Langkah #3 • Kontrak Digital Terbit
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Kerangka Kontrak Sewa Digital -->
+    <main id="konten-utama">
+        <section id="beranda" class="hero-section">
+            <div class="container hero-grid">
                 <div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-2.5">
-                        <span class="font-mono text-sm px-2.5 py-1 rounded bg-neutral-900 text-white">02</span>
-                        <span>2. Kerangka Kontrak Sewa Digital</span>
-                    </h3>
-
-                    <div class="bg-white rounded-2xl border-2 border-neutral-900 shadow-neo p-6 sm:p-8">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            
-                            <!-- Klausul 1 -->
-                            <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
-                                <span class="font-mono text-xs font-bold text-neutral-900 uppercase block mb-1">Klausul 01</span>
-                                <h4 class="font-bold text-neutral-900 text-base mb-1.5">Identitas Para Pihak</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Data lengkap Pengelola Kos (Pihak Pertama) dan Penghuni Kos (Pihak Kedua) mencakup Nama, NIK/KTP, Nomor Telepon, dan Kontak Darurat.
-                                </p>
-                            </div>
-
-                            <!-- Klausul 2 -->
-                            <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
-                                <span class="font-mono text-xs font-bold text-neutral-900 uppercase block mb-1">Klausul 02</span>
-                                <h4 class="font-bold text-neutral-900 text-base mb-1.5">Detail Kamar & Durasi Sewa</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Spesifikasi Nomor/Kode Kamar yang disewa, Tanggal Mulai Masuk (Check-in), serta Masa Berlaku Sewa (Bulanan/Tahunan).
-                                </p>
-                            </div>
-
-                            <!-- Klausul 3 -->
-                            <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
-                                <span class="font-mono text-xs font-bold text-neutral-900 uppercase block mb-1">Klausul 03</span>
-                                <h4 class="font-bold text-neutral-900 text-base mb-1.5">Ketentuan Keuangan</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Nominal sewa bulanan, besaran deposit awal, batas tanggal jatuh tempo pembayaran setiap bulan, dan metode pembayaran resmi.
-                                </p>
-                            </div>
-
-                            <!-- Klausul 4 -->
-                            <div class="p-4 rounded-xl bg-neutral-50 border border-neutral-200">
-                                <span class="font-mono text-xs font-bold text-neutral-900 uppercase block mb-1">Klausul 04</span>
-                                <h4 class="font-bold text-neutral-900 text-base mb-1.5">Hak & Kewajiban Penghuni</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Hak menikmati fasilitas sesuai standar dan kewajiban mematuhi seluruh tata tertib serta Peraturan Kos yang berlaku.
-                                </p>
-                            </div>
-
-                            <!-- Klausul 5 -->
-                            <div class="md:col-span-2 p-4 rounded-xl bg-neutral-50 border border-neutral-200">
-                                <span class="font-mono text-xs font-bold text-neutral-900 uppercase block mb-1">Klausul 05</span>
-                                <h4 class="font-bold text-neutral-900 text-base mb-1.5">Ketentuan Perpanjangan, Pengakhiran & Deposit</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Prosedur pemberitahuan sebelum perpanjangan/pengakhiran sewa, syarat pengembalian uang deposit, serta sanksi atas pembatalan sepihak.
-                                </p>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- BAGIAN 4: TEMPLATE 3 — JADWAL PENAGIHAN & ALUR PENANGANAN PENGADUAN -->
-        <section id="penagihan-pengaduan" class="py-16 sm:py-24 bg-white border-b border-neutral-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="max-w-3xl mb-12">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-400 border border-neutral-900 text-xs font-bold text-neutral-900 mb-4">
-                        <span>✦ BAGIAN 4</span>
-                        <span>•</span>
-                        <span>TEMPLATE 3</span>
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">
-                        Bagian 4: Template 3 — Jadwal Penagihan & Alur Penanganan Pengaduan
-                    </h2>
-                    <p class="text-neutral-600 text-base mt-2">
-                        Standar siklus penagihan bulanan tepat waktu dan formulir rekapan tiket komplain fasilitas kamar.
+                    <h1 class="hero-title">
+                        Jajal Langsung Website Manajemen Kos Anda Bersama Pendamping Sebelum Berlangganan.
+                    </h1>
+                    <p class="hero-lead">
+                        Banyak pemilik kos ingin pindah dari buku tulis dan tumpukan chat ke sistem digital, tetapi enggan membeli kucing dalam karung. Lewat sesi privat 1-on-1 ini, Anda mencoba sendiri seluruh fitur pengelolaan kamar, kontrak digital, penagihan, hingga laporan kas tanpa risiko salah pilih paket.
                     </p>
-                </div>
 
-                <!-- 1. Alur Penagihan Bulanan -->
-                <div class="mb-14">
-                    <h3 class="text-xl sm:text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-2.5">
-                        <span class="font-mono text-sm px-2.5 py-1 rounded bg-neutral-900 text-white">01</span>
-                        <span>1. Alur Penagihan Bulanan</span>
-                    </h3>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        
-                        <!-- Penagihan 1 -->
-                        <div class="p-6 rounded-2xl bg-neutral-50 border-2 border-neutral-900 shadow-neo flex flex-col justify-between">
-                            <div>
-                                <span class="font-mono text-xs font-bold text-neutral-500 uppercase block mb-2">H-3 Jatuh Tempo</span>
-                                <h4 class="text-lg font-bold text-neutral-900 mb-2">Notifikasi Tagihan</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Kirimkan notifikasi pengingat tagihan otomatis atau pesan pengingat kepada penghuni pada H-3 sebelum tanggal jatuh tempo.
-                                </p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-neutral-200 flex items-center gap-2 text-xs font-semibold text-neutral-800">
-                                <span class="w-2 h-2 rounded-full bg-lime-500"></span> Pengingat Terjadwal
-                            </div>
+                    <div class="ticket-strip">
+                        <div>
+                            <div class="ticket-price tabular">Rp29.000</div>
+                            <div class="ticket-meta">Satu kali sesi konsultasi &amp; live demo privat</div>
                         </div>
-
-                        <!-- Penagihan 2 -->
-                        <div class="p-6 rounded-2xl bg-neutral-50 border-2 border-neutral-900 shadow-neo flex flex-col justify-between">
-                            <div>
-                                <span class="font-mono text-xs font-bold text-neutral-500 uppercase block mb-2">Kanal Resmi</span>
-                                <h4 class="text-lg font-bold text-neutral-900 mb-2">Pembayaran Penghuni</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Penghuni melakukan pembayaran sewa sesuai nominal tagihan melalui kanal pembayaran resmi dan mengunggah buktinya.
-                                </p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-neutral-200 flex items-center gap-2 text-xs font-semibold text-neutral-800">
-                                <span class="w-2 h-2 rounded-full bg-neutral-900"></span> Bukti Transfer / Online
-                            </div>
-                        </div>
-
-                        <!-- Penagihan 3 -->
-                        <div class="p-6 rounded-2xl bg-neutral-50 border-2 border-neutral-900 shadow-neo flex flex-col justify-between">
-                            <div>
-                                <span class="font-mono text-xs font-bold text-neutral-500 uppercase block mb-2">Resi & Rekap</span>
-                                <h4 class="text-lg font-bold text-neutral-900 mb-2">Verifikasi & Pencatatan</h4>
-                                <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                                    Admin Kos memverifikasi pembayaran masuk, menerbitkan resi digital, serta mencatat transaksi ke dalam riwayat pembayaran dan laporan keuangan operasional.
-                                </p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-neutral-200 flex items-center gap-2 text-xs font-semibold text-neutral-800">
-                                <span class="w-2 h-2 rounded-full bg-lime-500"></span> Resi Otomatis
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- 2. Format Pencatatan Pengaduan Kerusakan (Exact table from PDF) -->
-                <div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-neutral-900 mb-6 flex items-center gap-2.5">
-                        <span class="font-mono text-sm px-2.5 py-1 rounded bg-neutral-900 text-white">02</span>
-                        <span>2. Format Pencatatan Pengaduan Kerusakan</span>
-                    </h3>
-
-                    <div class="bg-white rounded-2xl border-2 border-neutral-900 shadow-neo overflow-hidden">
-                        <div class="bg-neutral-900 px-6 py-4 flex items-center justify-between">
-                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-lime-400">Rekap Laporan Tiket Pengaduan Kerusakan</span>
-                            <span class="text-xs text-neutral-300">Format Standard Template</span>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="border-b-2 border-neutral-900 bg-neutral-50 text-xs font-mono font-bold uppercase text-neutral-800">
-                                        <th class="py-3.5 px-6">Tanggal</th>
-                                        <th class="py-3.5 px-6">Nomor Kamar</th>
-                                        <th class="py-3.5 px-6">Keluhan / Kerusakan</th>
-                                        <th class="py-3.5 px-6">Status Tindak Lanjut</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y border-b border-neutral-200 text-sm">
-                                    <tr class="hover:bg-neutral-50 transition-colors">
-                                        <td class="py-4 px-6 font-mono text-neutral-800 font-semibold">10/10/2024</td>
-                                        <td class="py-4 px-6 font-mono font-bold text-neutral-900">K-01</td>
-                                        <td class="py-4 px-6 text-neutral-800">
-                                            AC kurang dingin dan meneteskan air
-                                        </td>
-                                        <td class="py-4 px-6">
-                                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-lime-400 text-neutral-900 border border-neutral-900">
-                                                <svg class="w-3.5 h-3.5 text-neutral-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                                </svg>
-                                                Selesai (Teknisi sudah servis)
-                                            </span>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- BAGIAN 5: SIAP MENGOTOMATISKAN SEMUA PROSES INI? (CORE OFFER) -->
-        <section id="langkah-selanjutnya" class="py-16 sm:py-24 bg-neutral-900 text-white relative overflow-hidden">
-            <!-- Decorative Neo-Brutalist elements -->
-            <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-lime-400/10 pointer-events-none blur-3xl"></div>
-            
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-400 text-neutral-950 font-mono text-xs font-extrabold uppercase mb-4">
-                        ✦ BAGIAN 5 • SISTEM LENGKAP
-                    </div>
-                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                        Bagian 5: Siap Mengotomatiskan Semua Proses Ini?
-                    </h2>
-                    <p class="text-base sm:text-lg text-neutral-300 leading-relaxed mt-6">
-                        Tingkatkan efisiensi bisnis kos Anda dengan mengaktifkan akses penuh <strong class="text-white font-bold">Sistem Informasi Manajemen Rumah Kos (Core Offer)</strong>. Seluruh alur pengelolaan kamar, penerbitan kontrak digital, pengiriman notifikasi tagihan, verifikasi pembayaran, hingga penyusunan laporan keuangan akan berjalan secara otomatis dalam satu dashboard terintegrasi.
-                    </p>
-                </div>
-
-                <!-- Core Offer Integrated Feature Box -->
-                <div class="bg-neutral-800 rounded-3xl border-2 border-neutral-700 p-8 sm:p-10 mb-10 shadow-2xl">
-                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-lime-400 mb-6 text-center">
-                        Semua Fitur Berjalan Otomatis di Dalam Satu Dashboard
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                        
-                        <div class="bg-neutral-900 p-5 rounded-2xl border border-neutral-700 flex items-start gap-3.5">
-                            <div class="w-8 h-8 rounded-lg bg-lime-400 text-neutral-900 font-bold flex items-center justify-center shrink-0">
-                                ✓
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm sm:text-base">Pengelolaan Kamar</h4>
-                                <p class="text-xs text-neutral-400 mt-1">Status kamar terisi, kosong, atau booking terupdate otomatis.</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-neutral-900 p-5 rounded-2xl border border-neutral-700 flex items-start gap-3.5">
-                            <div class="w-8 h-8 rounded-lg bg-lime-400 text-neutral-900 font-bold flex items-center justify-center shrink-0">
-                                ✓
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm sm:text-base">Kontrak Sewa Digital</h4>
-                                <p class="text-xs text-neutral-400 mt-1">Penerbitan kontrak instan langsung ke akun penghuni.</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-neutral-900 p-5 rounded-2xl border border-neutral-700 flex items-start gap-3.5">
-                            <div class="w-8 h-8 rounded-lg bg-lime-400 text-neutral-900 font-bold flex items-center justify-center shrink-0">
-                                ✓
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm sm:text-base">Pengingat Tagihan H-3</h4>
-                                <p class="text-xs text-neutral-400 mt-1">Notifikasi tagihan otomatis dikirim sebelum jatuh tempo.</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-neutral-900 p-5 rounded-2xl border border-neutral-700 flex items-start gap-3.5">
-                            <div class="w-8 h-8 rounded-lg bg-lime-400 text-neutral-900 font-bold flex items-center justify-center shrink-0">
-                                ✓
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm sm:text-base">Verifikasi & Resi</h4>
-                                <p class="text-xs text-neutral-400 mt-1">Pencatatan pembayaran lunas dan cetak resi digital seketika.</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-neutral-900 p-5 rounded-2xl border border-neutral-700 flex items-start gap-3.5">
-                            <div class="w-8 h-8 rounded-lg bg-lime-400 text-neutral-900 font-bold flex items-center justify-center shrink-0">
-                                ✓
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm sm:text-base">Pusat Tiket Aduan</h4>
-                                <p class="text-xs text-neutral-400 mt-1">Komplain fasilitas tidak berserakan di chat pribadi.</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-neutral-900 p-5 rounded-2xl border border-neutral-700 flex items-start gap-3.5">
-                            <div class="w-8 h-8 rounded-lg bg-lime-400 text-neutral-900 font-bold flex items-center justify-center shrink-0">
-                                ✓
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm sm:text-base">Laporan Keuangan</h4>
-                                <p class="text-xs text-neutral-400 mt-1">Arus kas pemasukan & pengeluaran tersaji transparan.</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Call To Action Buttons inside Core Offer -->
-                    <div class="mt-10 pt-8 border-t border-neutral-700 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20mengaktifkan%20Sistem%20Informasi%20Manajemen%20Rumah%20Kos%20(Core%20Offer)%20berdasarkan%20Paket%20Template%20Awal%20Operasional." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-lime-400 hover:bg-lime-300 text-neutral-950 font-extrabold text-base transition-all gap-2 shadow-neo">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.397-12.416C6.474 2 2 6.474 2 12.031c0 1.956.564 3.784 1.542 5.334L2 22l4.787-1.493a9.98 9.98 0 0 0 5.244 1.524h.005c5.552 0 10.026-4.474 10.026-10.031 0-5.557-4.474-10.031-10.031-10.031z"/>
+                        <div class="door-plaque">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path>
                             </svg>
-                            <span>Hubungi WA: Aktifkan Core Offer KosinAja</span>
+                            <span>Didampingi tim profesional KosinAja</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#daftar-sesi" class="btn btn-primary">
+                            Pesan Jadwal Sesi Rp29.000
                         </a>
-                        <button onclick="window.print()" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-xl border-2 border-neutral-600 hover:border-white text-white font-bold text-base transition-all">
-                            Simpan PDF Materi Ini
+                        <a href="#empat-agenda" class="btn btn-secondary">
+                            Lihat 4 Agenda Praktik
+                        </a>
+                    </div>
+                </div>
+
+                <div class="kos-board" aria-labelledby="judulPapanSimulasi">
+                    <div class="kos-board-roof">
+                        <h2 class="kos-board-title" id="judulPapanSimulasi">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <path d="M9 3v18M15 9h.01M15 15h.01"></path>
+                            </svg>
+                            <span>Papan Kendali Kos</span>
+                        </h2>
+                        <span class="sim-label">Pratinjau Materi Simulasi</span>
+                    </div>
+
+                    <div class="board-tabs" role="tablist" aria-label="Alur simulasi website kos">
+                        <button type="button" role="tab" id="tabBtnKamar" aria-selected="true" aria-controls="panelKamar" class="board-tab">
+                            1. Pintu Kamar
+                        </button>
+                        <button type="button" role="tab" id="tabBtnSewa" aria-selected="false" aria-controls="panelSewa" class="board-tab" tabindex="-1">
+                            2. Kontrak Sewa
+                        </button>
+                        <button type="button" role="tab" id="tabBtnKas" aria-selected="false" aria-controls="panelKas" class="board-tab" tabindex="-1">
+                            3. Tagihan &amp; Aduan
+                        </button>
+                    </div>
+
+                    <div class="state-switcher" role="group" aria-label="Uji kondisi tampilan data">
+                        <span class="state-switcher-label">Kondisi layar:</span>
+                        <button type="button" class="state-chip" data-state="ready" aria-pressed="true">Data Contoh</button>
+                        <button type="button" class="state-chip" data-state="empty" aria-pressed="false">Kosong</button>
+                        <button type="button" class="state-chip" data-state="loading" aria-pressed="false">Memuat</button>
+                        <button type="button" class="state-chip" data-state="error" aria-pressed="false">Gangguan</button>
+                    </div>
+
+                    <div class="kos-board-body">
+                        <div id="boardStateNotice" style="display:none;" aria-live="polite"></div>
+
+                        <div id="boardInteractiveContent">
+                            <div id="panelKamar" role="tabpanel" aria-labelledby="tabBtnKamar">
+                                <div class="room-grid">
+                                    <div class="room-card">
+                                        <div class="room-card-top">
+                                            <span class="room-number tabular">Kamar 101</span>
+                                            <span id="room101Badge" class="status-pill status-ready">Siap Disewa</span>
+                                        </div>
+                                        <div style="font-size:0.86rem; color:var(--text-secondary);">
+                                            AC, Wi-Fi, KM Dalam • Maks. 1 penghuni
+                                        </div>
+                                        <div style="font-weight:700; font-size:0.95rem;" class="tabular">
+                                            Rp1.450.000 / bulan
+                                        </div>
+                                        <button type="button" id="toggleRoom101Btn" class="btn btn-secondary" style="width:100%; font-size:0.84rem; padding:0.45rem 0.75rem;">
+                                            Ubah Status ke Terisi
+                                        </button>
+                                    </div>
+
+                                    <div class="room-card">
+                                        <div class="room-card-top">
+                                            <span class="room-number tabular">Kamar 102</span>
+                                            <span class="status-pill status-occupied">Terisi</span>
+                                        </div>
+                                        <div style="font-size:0.86rem; color:var(--text-secondary);">
+                                            Wi-Fi, KM Dalam, Parkir Motor • Maks. 2 penghuni
+                                        </div>
+                                        <div style="font-weight:700; font-size:0.95rem;" class="tabular">
+                                            Rp1.250.000 / bulan
+                                        </div>
+                                        <div style="font-size:0.8rem; color:var(--text-secondary); padding-top:0.3rem;">
+                                            Aturan tampil publik: tamu maks. pukul 22.00
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="rules-note">
+                                    <strong>Coba klik tombol status di atas:</strong> Pada sesi live demo, Anda sendiri yang mempraktikkan pengisian nomor kamar, harga bulanan, batas penghuni, fasilitas gedung, dan tata tertib kos.
+                                </div>
+                            </div>
+
+                            <div id="panelSewa" role="tabpanel" aria-labelledby="tabBtnSewa" hidden>
+                                <div class="room-card">
+                                    <div class="room-card-top">
+                                        <strong>Pengajuan Masuk (Contoh Demo)</strong>
+                                        <span id="bookingStatusBadge" class="status-pill status-warn">Menunggu Persetujuan</span>
+                                    </div>
+                                    <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:0.5rem;">
+                                        Permohonan dari katalog publik untuk <strong>Kamar 101</strong> (Durasi 6 bulan, dokumen identitas lengkap).
+                                    </p>
+                                    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                                        <button type="button" id="approveBookingBtn" class="btn btn-courtyard" style="flex:1; font-size:0.84rem; padding:0.45rem 0.75rem;">
+                                            Setujui 1 Klik
+                                        </button>
+                                        <button type="button" id="rejectBookingBtn" class="btn btn-secondary" style="flex:1; font-size:0.84rem; padding:0.45rem 0.75rem;">
+                                            Tolak Pengajuan
+                                        </button>
+                                    </div>
+                                    <div id="bookingResultNote" class="rules-note" style="margin-top:0.5rem;" aria-live="polite">
+                                        Pilih Setujui atau Tolak untuk melihat otomatisasi akun penghuni dan penerbitan ringkasan kontrak digital.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="panelKas" role="tabpanel" aria-labelledby="tabBtnKas" hidden>
+                                <div class="room-card" style="margin-bottom:0.75rem;">
+                                    <div class="room-card-top">
+                                        <strong class="tabular">Tagihan Kamar 102 • Jatuh Tempo Tgl 05</strong>
+                                        <span id="invoiceStatusBadge" class="status-pill status-warn">Bukti Transfer Masuk</span>
+                                    </div>
+                                    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:0.5rem;" class="tabular">
+                                        Nominal Rp1.250.000. Lampiran foto bukti transfer telah dikirim dari akun penghuni.
+                                    </p>
+                                    <button type="button" id="verifyPaymentBtn" class="btn btn-courtyard" style="width:100%; font-size:0.84rem; padding:0.45rem 0.75rem;">
+                                        Verifikasi &amp; Terbitkan Bukti Lunas Digital
+                                    </button>
+                                </div>
+
+                                <div class="room-card">
+                                    <div class="room-card-top">
+                                        <strong>Keluhan Fasilitas + Foto Lokasi</strong>
+                                        <span id="complaintBadge" class="status-pill status-warn">Sedang Dicek</span>
+                                    </div>
+                                    <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+                                        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Crect width='96' height='64' rx='6' fill='%23E6F0EB'/%3E%3Crect x='18' y='14' width='60' height='22' rx='3' fill='%23FFFFFF' stroke='%231E4635' stroke-width='2'/%3E%3Cpath d='M32 42v10M48 44v10M64 42v10' stroke='%23B84324' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" width="96" height="64" loading="lazy" alt="Ilustrasi lampiran foto lokasi keran dan AC kamar yang dilaporkan penghuni" style="border-radius:6px; border:1px solid var(--border-strong); flex-shrink:0;">
+                                        <div style="flex:1; min-width:170px; font-size:0.84rem; color:var(--text-secondary);">
+                                            Laporan Kamar 102: saluran pembuangan AC menetes di dinding dalam.
+                                        </div>
+                                    </div>
+                                    <button type="button" id="resolveComplaintBtn" class="btn btn-secondary" style="width:100%; font-size:0.84rem; padding:0.45rem 0.75rem;">
+                                        Tandai Perbaikan Selesai
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="masalah-harian" class="ledger-section">
+            <div class="container">
+                <div class="section-intro">
+                    <h2 class="section-title">Pindah dari Buku Tulis Tidak Harus Langsung Bayar Mahal</h2>
+                    <p class="section-desc">
+                        Mengelola kos lewat catatan kertas dan pesan singkat membuat kepala penuh saat jumlah pintu bertambah. Sesi Rp29.000 ini menjadi jembatan aman supaya Anda paham persis cara kerjanya sebelum berlangganan bulanan.
+                    </p>
+                </div>
+
+                <div class="ledger-book">
+                    <div class="ledger-page ledger-page-old">
+                        <span class="door-plaque" style="background-color:var(--status-err-bg); color:var(--status-err-text); border-color:var(--status-err-text);">
+                            Pola Lama yang Menguras Waktu
+                        </span>
+                        <h3 style="margin-top:0.85rem; font-size:1.35rem;">Buku Kas Manual &amp; Chat Tercecer</h3>
+                        <ul class="ledger-list">
+                            <li>
+                                <span class="ledger-mark mark-old" aria-hidden="true">×</span>
+                                <span>Calon penyewa berulang kali menanyakan harga, sisa kamar kosong, dan aturan kos yang sama lewat pesan singkat.</span>
+                            </li>
+                            <li>
+                                <span class="ledger-mark mark-old" aria-hidden="true">×</span>
+                                <span>Berkas identitas penghuni baru dan kesepakatan sewa menumpuk di map kertas atau tenggelam di galeri ponsel.</span>
+                            </li>
+                            <li>
+                                <span class="ledger-mark mark-old" aria-hidden="true">×</span>
+                                <span>Foto bukti transfer sewa bercampur dengan chat pribadi sehingga rawan terlewat saat rekap bulanan.</span>
+                            </li>
+                            <li>
+                                <span class="ledger-mark mark-old" aria-hidden="true">×</span>
+                                <span>Ragu berlangganan aplikasi kos karena takut fiturnya rumit atau salah mengambil paket yang tidak sesuai jumlah kamar.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="ledger-page">
+                        <span class="door-plaque">
+                            Hasil Satu Sesi Privat Rp29.000
+                        </span>
+                        <h3 style="margin-top:0.85rem; font-size:1.35rem;">Mencoba Nyata Bersama Tim Pendamping</h3>
+                        <ul class="ledger-list">
+                            <li>
+                                <span class="ledger-mark mark-new" aria-hidden="true">✓</span>
+                                <span>Melihat dan mengklik langsung alur halaman katalog kos publik hingga pengaturan tiap unit kamar dari nol.</span>
+                            </li>
+                            <li>
+                                <span class="ledger-mark mark-new" aria-hidden="true">✓</span>
+                                <span>Mempraktikkan persetujuan sewa satu tombol yang langsung membuatkan akun penghuni serta ringkasan kontrak digital.</span>
+                            </li>
+                            <li>
+                                <span class="ledger-mark mark-new" aria-hidden="true">✓</span>
+                                <span>Menguji cara cek bukti transfer, menerbitkan bukti lunas digital, memantau foto keluhan rusak, dan mengunduh laporan keuangan.</span>
+                            </li>
+                            <li>
+                                <span class="ledger-mark mark-new" aria-hidden="true">✓</span>
+                                <span>Pulang membawa analisis beban administrasi kos Anda dan rekomendasi paket bulanan yang paling pas di anggaran.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="empat-agenda" class="agenda-section">
+            <div class="container">
+                <div class="section-intro">
+                    <h2 class="section-title">Empat Hal yang Anda Praktikkan Selama Sesi Privat</h2>
+                    <p class="section-desc">
+                        Bukan presentasi satu arah. Tim pendamping memandu Anda mencoba empat alur inti pengelolaan kos digital secara berurutan.
+                    </p>
+                </div>
+
+                <div class="agenda-layout">
+                    <aside class="agenda-rail" aria-label="Daftar agenda sesi">
+                        <div style="font-weight:700; font-size:0.95rem;">Urutan Sesi &amp; Praktik</div>
+                        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0.35rem 0 0;">
+                            Klik tiap bagian untuk melihat detail materi yang akan Anda coba:
+                        </p>
+                        <ul class="agenda-rail-list">
+                            <li><a href="#agenda-1"><span class="tabular">01.</span> Live Demo Katalog &amp; Unit Kamar</a></li>
+                            <li><a href="#agenda-2"><span class="tabular">02.</span> Pengajuan Sewa &amp; Kontrak Digital</a></li>
+                            <li><a href="#agenda-3"><span class="tabular">03.</span> Tagihan, Bukti Bayar &amp; Laporan Kas</a></li>
+                            <li><a href="#agenda-4"><span class="tabular">04.</span> Konsultasi &amp; Peta Paket Website</a></li>
+                        </ul>
+                    </aside>
+
+                    <div class="agenda-stream">
+                        <article id="agenda-1" class="agenda-block agenda-block-featured">
+                            <div class="agenda-header">
+                                <span class="door-plaque tabular">Agenda 01</span>
+                                <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Simulasi Langsung Alur Website</span>
+                            </div>
+                            <h3>Menyusun Etalase Publik &amp; Mengatur Data Tiap Pintu Kamar</h3>
+                            <p>
+                                Anda diajak mencoba dari langkah paling awal: mendaftarkan akun pengelola kos baru, mengisi profil umum usaha kos, lalu menata tampilan katalog informasi kos yang siap dibagikan ke calon penyewa.
+                            </p>
+                            <ul class="detail-checklist">
+                                <li><strong>Data rinci per unit:</strong> Pengisian nomor atau nama kamar, penentuan harga sewa bulanan, dan batas maksimal kapasitas penghuni.</li>
+                                <li><strong>Status ketersediaan kamar:</strong> Praktik memperbarui status unit apakah sedang terisi atau siap disewa.</li>
+                                <li><strong>Daftar fasilitas lengkap:</strong> Memasukkan fasilitas gedung maupun kamar seperti AC, Wi-Fi, kamar mandi dalam, hingga area parkir.</li>
+                                <li><strong>Aturan tertulis transparan:</strong> Mencantumkan tata tertib kos di halaman publik agar calon penghuni membaca aturan sejak awal sebelum memesan.</li>
+                            </ul>
+                        </article>
+
+                        <article id="agenda-2" class="agenda-block">
+                            <div class="agenda-header">
+                                <span class="door-plaque tabular">Agenda 02</span>
+                                <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Uji Coba Penerimaan Penghuni Baru</span>
+                            </div>
+                            <h3>Kelola Pengajuan Sewa Satu Tombol hingga Kontrak Digital Terbit</h3>
+                            <p>
+                                Mengurus penghuni baru tidak perlu lagi memakan waktu dan menumpuk berkas fisik. Di tahap ini Anda mempelajari cara menerima permohonan kamar yang masuk otomatis dari halaman publik kos.
+                            </p>
+                            <p style="margin-bottom:0.65rem;">
+                                Anda memeriksa kelengkapan data diri calon penyewa, menyetujui atau menolak permohonan hanya dengan satu tombol, lalu melihat sistem membuatkan akun khusus penghuni secara otomatis beserta format ringkasan kontrak sewa digital yang mencakup:
+                            </p>
+                            <div class="contract-preview">
+                                <strong style="font-size:0.88rem;">Isi Ringkasan Kontrak Sewa Digital Terstruktur:</strong>
+                                <dl class="contract-dl">
+                                    <div>
+                                        <dt>Masa Sewa</dt>
+                                        <dd>Rincian durasi masa tinggal penghuni</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Nilai Tagihan</dt>
+                                        <dd>Total nilai pembayaran sewa yang disepakati</dd>
+                                    </div>
+                                    <div>
+                                        <dt>Ketentuan Disiplin</dt>
+                                        <dd>Aturan denda keterlambatan lewat jatuh tempo</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </article>
+
+                        <article id="agenda-3" class="agenda-block">
+                            <div class="agenda-header">
+                                <span class="door-plaque tabular">Agenda 03</span>
+                                <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Simulasi Keuangan &amp; Respons Penghuni</span>
+                            </div>
+                            <h3>Penagihan Tepat Waktu, Verifikasi Transfer, Keluhan Foto &amp; Laporan Kas</h3>
+                            <p>
+                                Inti bisnis kos yang sehat ada pada pencatatan uang yang rapi dan tanggapan cepat saat ada kendala kamar. Tim pendamping memperagakan sekaligus mengajak Anda mencoba empat aktivitas harian ini:
+                            </p>
+                            <ul class="detail-checklist">
+                                <li><strong>Terbitkan rincian tagihan:</strong> Membuat tagihan sewa bulanan tepat waktu lengkap dengan tanggal jatuh temponya.</li>
+                                <li><strong>Verifikasi bukti transfer:</strong> Mengecek lampiran bukti bayar dari akun penghuni hingga status otomatis berubah lunas dan bukti penerimaan digital terbit.</li>
+                                <li><strong>Pantau laporan keluhan fasilitas:</strong> Menerima laporan kerusakan dari penghuni beserta lampiran foto lokasi dan memantau progres perbaikannya.</li>
+                                <li><strong>Laporan keuangan siap unduh:</strong> Seluruh pemasukan dan pengeluaran langsung tersusun dalam laporan bulanan yang siap ditinjau kapan saja.</li>
+                            </ul>
+                        </article>
+
+                        <article id="agenda-4" class="agenda-block">
+                            <div class="agenda-header">
+                                <span class="door-plaque tabular">Agenda 04</span>
+                                <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Diskusi Privat 1-on-1</span>
+                            </div>
+                            <h3>Pemetaan Kondisi Kos Anda &amp; Rekomendasi Paket Website yang Tepat</h3>
+                            <p style="margin-bottom:0.85rem;">
+                                Setelah mencoba seluruh fitur, sesi dilanjutkan dengan konsultasi privat membahas kondisi usaha kos Anda hari ini. Kami membantu menghitung jumlah kamar aktif, menakar estimasi beban kerja administrasi, dan mengurai kendala operasional harian yang paling sering muncul.
+                            </p>
+                            <a href="#hitung-paket" class="btn btn-secondary">
+                                Coba Simulasi Pemetaan Paket di Bawah
+                            </a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hitung-paket" class="mapper-section">
+            <div class="container">
+                <div class="section-intro">
+                    <h2 class="section-title">Gambaran Paket Langganan Setelah Sesi Selesai</h2>
+                    <p class="section-desc">
+                        Anda tidak perlu memilih paket langganan hari ini. Geser jumlah kamar kos Anda di bawah untuk melihat gambaran paket utama (Core Offer) yang nantinya akan dibedah bersama tim pendamping saat sesi konsultasi Rp29.000.
+                    </p>
+                </div>
+
+                <div class="mapper-grid">
+                    <div class="mapper-controls">
+                        <label for="roomRangeInput" class="field-label" style="display:flex; justify-content:space-between; align-items:baseline; font-size:1rem;">
+                            <span>Jumlah kamar aktif kos Anda:</span>
+                            <strong id="roomCountLabel" class="tabular" style="font-size:1.35rem; color:var(--brand-green);">12 Kamar</strong>
+                        </label>
+                        <input type="range" id="roomRangeInput" class="range-control" min="1" max="80" value="12">
+                        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-secondary);" class="tabular">
+                            <span>1 kamar</span>
+                            <span>15 kamar</span>
+                            <span>50 kamar</span>
+                            <span>80+ kamar</span>
+                        </div>
+
+                        <fieldset class="radio-group">
+                            <legend>Cara pencatatan kos saat ini:</legend>
+                            <div class="radio-options">
+                                <label class="radio-label">
+                                    <input type="radio" name="catatanSaatIni" value="Buku tulis & kuitansi kertas" checked>
+                                    <span>Masih di buku tulis &amp; kuitansi kertas</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="catatanSaatIni" value="Chat singkat & foto galeri HP">
+                                    <span>Mengandalkan chat singkat &amp; galeri HP</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="catatanSaatIni" value="Tabel spreadsheet manual">
+                                    <span>Sudah memakai spreadsheet manual</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="mapper-output" aria-live="polite">
+                        <span class="door-plaque">Hasil Pemetaan Awal</span>
+                        <h3 id="recPlanName" style="margin-top:0.85rem; margin-bottom:0.2rem; font-size:1.5rem;">Paket Starter</h3>
+                        <div id="recPlanPrice" class="rec-price tabular">Rp49.000<span style="font-size:1rem; font-family:'Plus Jakarta Sans',sans-serif; font-weight:500; color:var(--text-secondary);"> / bulan</span></div>
+                        <p id="recPlanReason" style="color:var(--text-secondary); font-size:0.94rem; margin-bottom:1rem;">
+                            Cocok untuk skala 12 kamar (kapasitas hingga 15 kamar). Saat sesi Rp29.000 nanti, tim kami memandu cara memindahkan catatan dari buku tulis &amp; kuitansi kertas ke website tanpa ribet.
+                        </p>
+                        <div style="padding:0.85rem 1rem; background-color:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-tag); font-size:0.86rem; margin-bottom:1.1rem;">
+                            <strong>Langkah aman pertama:</strong> Ikuti dulu Sesi Konsultasi &amp; Demo seharga <span class="tabular">Rp29.000</span> untuk memastikan fitur paket ini benar-benar menjawab kebutuhan properti Anda.
+                        </div>
+                        <button type="button" id="applyMapperToFormBtn" class="btn btn-primary" style="width:100%;">
+                            Bawa Data Ini ke Jadwal Sesi Rp29.000
                         </button>
                     </div>
                 </div>
 
+                <div class="tariff-ledger">
+                    <div class="tariff-ledger-head">
+                        <strong>Daftar Lengkap Paket Berlangganan Website (Core Offer)</strong>
+                        <span style="font-size:0.84rem; color:var(--text-secondary);">Diaktifkan hanya jika Anda sudah mantap seusai sesi demo</span>
+                    </div>
+                    <div id="rowStarter" class="tariff-row is-matched">
+                        <div>
+                            <strong>Paket Starter</strong>
+                            <span class="matched-tag">Sesuai jumlah kamar Anda</span>
+                        </div>
+                        <div style="color:var(--text-secondary); font-size:0.92rem;">
+                            Khusus pengelolaan properti hingga <strong class="tabular">15 kamar</strong> aktif.
+                        </div>
+                        <div style="font-weight:700; font-size:1.05rem;" class="tabular">
+                            Rp49.000 / bulan
+                        </div>
+                    </div>
+                    <div id="rowPro" class="tariff-row">
+                        <div>
+                            <strong>Paket Pro Mitra</strong>
+                            <span class="matched-tag">Sesuai jumlah kamar Anda</span>
+                        </div>
+                        <div style="color:var(--text-secondary); font-size:0.92rem;">
+                            Untuk kapasitas menengah hingga <strong class="tabular">50 kamar</strong> aktif.
+                        </div>
+                        <div style="font-weight:700; font-size:1.05rem;" class="tabular">
+                            Rp129.000 / bulan
+                        </div>
+                    </div>
+                    <div id="rowEnterprise" class="tariff-row">
+                        <div>
+                            <strong>Paket Enterprise</strong>
+                            <span class="matched-tag">Sesuai jumlah kamar Anda</span>
+                        </div>
+                        <div style="color:var(--text-secondary); font-size:0.92rem;">
+                            Layanan penuh <strong>tanpa batasan jumlah kamar</strong>.
+                        </div>
+                        <div style="font-weight:700; font-size:1.05rem;" class="tabular">
+                            Rp299.000 / bulan
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tanya-jawab" class="faq-section">
+            <div class="container faq-wrap">
+                <div>
+                    <h2 class="section-title">Pertanyaan yang Sering Ditanyakan Pemilik Kos</h2>
+                    <p class="section-desc" style="margin-bottom:1.25rem;">
+                        Jawaban jelas seputar Sesi Konsultasi &amp; Demo Langsung seharga Rp29.000 sebelum Anda memesan jadwal.
+                    </p>
+                    <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20bertanya%20seputar%20Sesi%20Konsultasi%20%26%20Demo%20Langsung%20Rp29.000." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        Tanya Langsung via WhatsApp
+                    </a>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>
+                            <span>Apakah setelah ikut sesi Rp29.000 saya wajib langsung berlangganan paket bulanan?</span>
+                            <span class="faq-toggle-mark" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Tidak wajib. Tujuan utama sesi Rp29.000 ini justru agar Anda bisa menguji keandalan sistem dan melihat gambaran nyata pengoperasian website terlebih dahulu tanpa risiko salah memilih paket layanan. Keputusan mengaktifkan paket Starter, Pro Mitra, atau Enterprise sepenuhnya ada di tangan Anda setelah sesi selesai.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Selama ini saya hanya mencatat di buku tulis dan belum terbiasa memakai website. Apakah bisa mengikuti?</span>
+                            <span class="faq-toggle-mark" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Sangat bisa. Sesi dilakukan secara privat bersama tim pendamping profesional, bukan belajar sendiri lewat video rekaman. Anda akan dipandu langkah demi langkah mulai dari pendaftaran akun pengelola baru, pengisian nomor kamar, hingga cara memverifikasi foto bukti transfer penghuni.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Apa saja yang sebaiknya saya ceritakan saat sesi konsultasi berlangsung?</span>
+                            <span class="faq-toggle-mark" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Cukup siapkan gambaran jumlah kamar aktif saat ini, kisaran tarif dan fasilitas yang tersedia (seperti AC, Wi-Fi, kamar mandi dalam, atau parkir), serta kendala administrasi harian yang paling sering merepotkan Anda. Data tersebut akan kami pakai untuk memetakan rekomendasi paket yang paling sesuai.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>
+                            <span>Apakah fitur komplain kamar dan laporan keuangan juga diperagakan langsung?</span>
+                            <span class="faq-toggle-mark" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Ya. Selain pengaturan kamar, pengajuan sewa satu tombol, dan kontrak digital, tim pendamping akan menyimulasikan laporan keluhan fasilitas lengkap dengan lampiran foto lokasi dari penghuni serta menunjukkan laporan keuangan bulanan (pemasukan dan pengeluaran) yang siap diunduh kapan saja.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="daftar-sesi" class="booking-section">
+            <div class="container">
+                <div class="receipt-card">
+                    <div class="receipt-summary">
+                        <span class="door-plaque">Tiket Sesi Privat 1-on-1</span>
+                        <h2 style="font-size:clamp(1.55rem, 2.8vw, 2.15rem); margin-top:0.9rem; margin-bottom:0.65rem;">
+                            Amankan Sesi Konsultasi &amp; Live Demo Anda
+                        </h2>
+                        <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:1.25rem;">
+                            Uji langsung seluruh alur pengelolaan website kos bersama tim pendamping sebelum memutuskan berlangganan paket bulanan.
+                        </p>
+
+                        <div style="padding:1rem 1.1rem; background-color:var(--bg-surface); border:1.5px solid var(--border-strong); border-radius:var(--radius-card); margin-bottom:1.25rem;">
+                            <div style="font-size:0.82rem; color:var(--text-secondary); font-weight:600;">Biaya Sesi Konsultasi &amp; Demo</div>
+                            <div style="font-family:'Fraunces',Georgia,serif; font-size:2.1rem; font-weight:700; line-height:1.15;" class="tabular">Rp29.000</div>
+                            <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.25rem;">Satu kali sesi privat bersama pendamping</div>
+                        </div>
+
+                        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.55rem; font-size:0.9rem;">
+                            <li>✓ Simulasi pembuatan katalog publik &amp; data rinci unit kamar</li>
+                            <li>✓ Uji persetujuan sewa 1 tombol &amp; ringkasan kontrak digital</li>
+                            <li>✓ Praktik verifikasi bukti transfer, keluhan foto, &amp; laporan kas</li>
+                            <li>✓ Analisis jumlah kamar &amp; rekomendasi paket sesuai anggaran</li>
+                        </ul>
+                    </div>
+
+                    <div class="receipt-form-pane">
+                        <h3 style="font-size:1.3rem; margin-bottom:0.35rem;">Isi Data Singkat untuk Atur Jadwal</h3>
+                        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+                            Detail ini dikirim ke WhatsApp resmi KosinAja (<span class="tabular">0858-7144-4639</span>) agar tim pendamping menyiapkan simulasi sesuai skala kos Anda.
+                        </p>
+
+                        <form id="inlineBookingForm" novalidate>
+                            <div class="form-grid">
+                                <div class="form-grid form-grid-2">
+                                    <div>
+                                        <label for="ownerName" class="field-label">Nama Pemilik / Pengelola Kos *</label>
+                                        <input type="text" id="ownerName" name="ownerName" placeholder="Contoh: Ibu Ratna" autocomplete="name" required>
+                                        <div id="ownerNameErr" class="field-error" role="alert">Mohon isi nama Anda terlebih dahulu.</div>
+                                    </div>
+                                    <div>
+                                        <label for="kosName" class="field-label">Nama Kos &amp; Kota Lokasi *</label>
+                                        <input type="text" id="kosName" name="kosName" placeholder="Contoh: Kos Melati, Bandung" required>
+                                        <div id="kosNameErr" class="field-error" role="alert">Mohon cantumkan nama kos atau kotanya.</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid form-grid-2">
+                                    <div>
+                                        <label for="kosRooms" class="field-label">Jumlah Kamar Aktif *</label>
+                                        <input type="number" id="kosRooms" name="kosRooms" min="1" max="500" value="12" class="tabular" required>
+                                        <div id="kosRoomsErr" class="field-error" role="alert">Masukkan jumlah kamar minimal 1 unit.</div>
+                                    </div>
+                                    <div>
+                                        <label for="sessionTime" class="field-label">Waktu Sesi yang Diinginkan</label>
+                                        <select id="sessionTime" name="sessionTime">
+                                            <option value="Pagi (09.00 - 12.00 WIB)">Pagi (09.00 - 12.00 WIB)</option>
+                                            <option value="Siang (13.00 - 16.00 WIB)">Siang (13.00 - 16.00 WIB)</option>
+                                            <option value="Malam (19.00 - 21.00 WIB)">Malam (19.00 - 21.00 WIB)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="kosChallenge" class="field-label">Kendala Operasional yang Ingin Dibahas (Opsional)</label>
+                                    <input type="text" id="kosChallenge" name="kosChallenge" placeholder="Contoh: Rekap bukti transfer sering terlewat di chat">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" style="width:100%;">
+                                    Kirim Permintaan Sesi Rp29.000 ke WhatsApp
+                                </button>
+                            </div>
+
+                            <div id="inlineFormFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER (Clean modern KosinAja branding) -->
-    <footer class="bg-white border-t border-neutral-200 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-2.5">
-                    <svg class="w-6 h-6 text-neutral-900" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0L14.7 9.3L24 12L14.7 14.7L12 24L9.3 14.7L0 12L9.3 9.3L12 0Z" />
-                    </svg>
-                    <span class="text-xl font-extrabold text-neutral-900">KosinAja</span>
-                    <span class="text-xs text-neutral-500 font-mono pl-2 border-l border-neutral-300">Sistem Operasional Rumah Kos</span>
-                </div>
-                
-                <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
-                    <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20konsultasi%20paket%20aktivasi%20operasional%20kos." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 transition-colors">
-                        <span class="w-2 h-2 rounded-full bg-lime-500"></span>
-                        <span>WhatsApp: 0858-7144-4639</span>
-                    </a>
-                </div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a href="#beranda" class="wordmark" style="padding-left:0;">KosinAja</a>
+                <p style="font-size:0.86rem; color:var(--text-secondary); margin:0.15rem 0 0;">
+                    Layanan Konsultasi &amp; Website Manajemen Kos untuk Pemilik Kos.
+                </p>
+            </div>
 
-                <div class="text-xs text-neutral-500 text-center md:text-right">
-                    Paket Aktivasi & Template Awal Operasional Rumah Kos &copy; 2026 KosinAja.
-                </div>
+            <div class="footer-links">
+                <a href="#empat-agenda">Agenda Demo</a>
+                <a href="#hitung-paket">Daftar Paket</a>
+                <a href="#tanya-jawab">Tanya Jawab</a>
+                <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20jadwal%20Sesi%20Konsultasi%20%26%20Demo%20Rp29.000." target="_blank" rel="noopener noreferrer" class="tabular">WhatsApp: 0858-7144-4639</a>
             </div>
         </div>
     </footer>
 
-    <!-- FLOATING WHATSAPP BUTTON -->
-    <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20tanya%20seputar%20Paket%20Aktivasi%20%26%20Template%20Operasional%20Rumah%20Kos." target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-lime-400 hover:bg-lime-300 text-neutral-900 border-2 border-neutral-900 font-extrabold text-sm shadow-neo transition-all hover:-translate-y-1 group no-print">
-        <svg class="w-5 h-5 fill-current text-neutral-900" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.397-12.416C6.474 2 2 6.474 2 12.031c0 1.956.564 3.784 1.542 5.334L2 22l4.787-1.493a9.98 9.98 0 0 0 5.244 1.524h.005c5.552 0 10.026-4.474 10.026-10.031 0-5.557-4.474-10.031-10.031-10.031z"/>
-        </svg>
-        <span>Tanya WA (0858-7144-4639)</span>
-    </a>
-
-    <!-- MODAL: CHECKLIST KESIAPAN KOS -->
-    <div id="checklistModal" onclick="if(event.target === this) closeChecklistModal()" class="fixed inset-0 bg-neutral-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full border-2 border-neutral-900 shadow-neo-lg overflow-hidden animate-in fade-in duration-200">
-            <div class="bg-lime-400 p-6 border-b-2 border-neutral-900 flex items-center justify-between">
-                <div>
-                    <span class="font-mono text-xs font-extrabold uppercase tracking-wider text-neutral-900 block">KosinAja Assessment</span>
-                    <h3 class="text-xl font-extrabold text-neutral-900">Checklist Kesiapan Kos</h3>
-                </div>
-                <button onclick="closeChecklistModal()" class="w-9 h-9 rounded-full bg-neutral-900 text-white font-bold flex items-center justify-center text-sm">
-                    &times;
-                </button>
+    <dialog id="bookingDialog" class="booking-dialog" aria-labelledby="dialogTitle">
+        <div class="dialog-head">
+            <div>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--brand-green);" class="tabular">Sesi Privat Rp29.000</div>
+                <h2 id="dialogTitle" style="font-size:1.2rem; margin:0;">Jadwalkan Konsultasi &amp; Live Demo</h2>
             </div>
-
-            <div class="p-6 space-y-4">
-                <p class="text-xs sm:text-sm text-neutral-600">
-                    Beri tanda centang pada hal yang saat ini sudah Anda miliki untuk mengetahui tingkat kesiapan digitalisasi kos Anda:
-                </p>
-
-                <div class="space-y-3 text-xs sm:text-sm">
-                    <label class="flex items-start gap-3 p-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 cursor-pointer">
-                        <input type="checkbox" class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" onchange="calcChecklist()">
-                        <span class="text-neutral-800">Daftar lengkap nomor kamar, tipe (AC/Non-AC), dan fasilitas tiap kamar.</span>
-                    </label>
-
-                    <label class="flex items-start gap-3 p-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 cursor-pointer">
-                        <input type="checkbox" class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" onchange="calcChecklist()">
-                        <span class="text-neutral-800">Tata tertib dan peraturan kos standar yang sudah disepakati penghuni.</span>
-                    </label>
-
-                    <label class="flex items-start gap-3 p-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 cursor-pointer">
-                        <input type="checkbox" class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" onchange="calcChecklist()">
-                        <span class="text-neutral-800">Format surat / kontrak sewa digital tertulis dengan kontak darurat.</span>
-                    </label>
-
-                    <label class="flex items-start gap-3 p-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 cursor-pointer">
-                        <input type="checkbox" class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" onchange="calcChecklist()">
-                        <span class="text-neutral-800">Jadwal tanggal jatuh tempo penagihan berkala (notifikasi H-3).</span>
-                    </label>
-
-                    <label class="flex items-start gap-3 p-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 cursor-pointer">
-                        <input type="checkbox" class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" onchange="calcChecklist()">
-                        <span class="text-neutral-800">Buku rekapan pengaduan kerusakan fasilitas kamar agar segera ditangani teknisi.</span>
-                    </label>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 flex items-center justify-between">
-                    <div>
-                        <span class="text-xs text-neutral-500 block">Skor Kesiapan Anda:</span>
-                        <strong id="checklistScore" class="text-lg font-mono text-neutral-900">0 / 5 Item Terpenuhi</strong>
-                    </div>
-                    <span id="checklistBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-neutral-200 text-neutral-800">Perlu Template Awal</span>
-                </div>
-
-                <button onclick="contactWaChecklist()" class="w-full py-3.5 px-4 rounded-xl bg-lime-400 hover:bg-lime-300 text-neutral-900 border-2 border-neutral-900 font-extrabold text-sm transition-all flex items-center justify-center gap-2 shadow-neo">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.044c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.397-12.416C6.474 2 2 6.474 2 12.031c0 1.956.564 3.784 1.542 5.334L2 22l4.787-1.493a9.98 9.98 0 0 0 5.244 1.524h.005c5.552 0 10.026-4.474 10.026-10.031 0-5.557-4.474-10.031-10.031-10.031z"/>
-                    </svg>
-                    <span>Konsultasikan Hasil via WhatsApp</span>
-                    <span>&rarr;</span>
-                </button>
-            </div>
+            <button type="button" id="closeDialogBtn" class="theme-btn" aria-label="Tutup jendela pendaftaran">
+                Tutup
+            </button>
         </div>
-    </div>
-
-    <!-- MODAL: ORDER / KONSULTASI SETUP OTOMASI -->
-    <div id="setupModal" onclick="if(event.target === this) closeSetupModal()" class="fixed inset-0 bg-neutral-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full border-2 border-neutral-900 shadow-neo-lg overflow-hidden animate-in fade-in duration-200">
-            <div class="bg-lime-400 p-6 border-b-2 border-neutral-900 flex items-center justify-between">
-                <div>
-                    <span class="font-mono text-xs font-extrabold uppercase tracking-wider text-neutral-900 block">KosinAja Core Offer</span>
-                    <h3 class="text-xl font-extrabold text-neutral-900">Aktivasi Sistem Manajemen Kos</h3>
-                </div>
-                <button onclick="closeSetupModal()" class="w-9 h-9 rounded-full bg-neutral-900 text-white font-bold flex items-center justify-center text-sm">
-                    &times;
-                </button>
-            </div>
-
-            <form onsubmit="submitSetupOrder(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-neutral-900 mb-1" for="inputKosName">Nama Rumah Kos *</label>
-                    <input id="inputKosName" type="text" required placeholder="Contoh: Griya Kos Asri" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-lime-400">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="dialog-body">
+            <form id="modalBookingForm" novalidate>
+                <div class="form-grid">
                     <div>
-                        <label class="block text-xs font-bold text-neutral-900 mb-1" for="inputOwnerName">Nama Pengelola / Pemilik *</label>
-                        <input id="inputOwnerName" type="text" required placeholder="Nama Anda" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-lime-400">
+                        <label for="modalOwnerName" class="field-label">Nama Pemilik / Pengelola Kos *</label>
+                        <input type="text" id="modalOwnerName" placeholder="Contoh: Bapak Hendra" required>
+                        <div id="modalOwnerErr" class="field-error" role="alert">Mohon isi nama Anda terlebih dahulu.</div>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-neutral-900 mb-1" for="inputRoomCount">Jumlah Kamar Saat Ini *</label>
-                        <input id="inputRoomCount" type="number" required min="1" placeholder="Contoh: 10" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-neutral-900 text-sm focus:outline-none focus:ring-2 focus:ring-lime-400">
+                        <label for="modalKosName" class="field-label">Nama Kos &amp; Kota *</label>
+                        <input type="text" id="modalKosName" placeholder="Contoh: Griya Asri, Yogyakarta" required>
+                        <div id="modalKosErr" class="field-error" role="alert">Mohon isi nama kos dan kotanya.</div>
                     </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-neutral-900 mb-1" for="inputDataFormat">Format Catatan Kos Saat Ini</label>
-                    <select id="inputDataFormat" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-neutral-900 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-lime-400">
-                        <option value="Buku Tulis / Manual">Masih di Buku Tulis / Manual</option>
-                        <option value="Chat WhatsApp">Tersebar di Chat WhatsApp</option>
-                        <option value="Excel / Spreadsheet">Sudah di Excel / Spreadsheet</option>
-                    </select>
-                </div>
-
-                <div class="p-3.5 rounded-xl bg-lime-100 border border-neutral-900 flex items-center justify-between text-xs">
-                    <div>
-                        <span class="text-neutral-700 block font-medium">Paket Aktivasi & Template:</span>
-                        <strong class="text-sm text-neutral-900 font-mono">Siap Pakai & Terintegrasi</strong>
+                    <div class="form-grid form-grid-2">
+                        <div>
+                            <label for="modalRooms" class="field-label">Jumlah Kamar Aktif *</label>
+                            <input type="number" id="modalRooms" min="1" max="500" value="12" class="tabular" required>
+                            <div id="modalRoomsErr" class="field-error" role="alert">Minimal 1 kamar.</div>
+                        </div>
+                        <div>
+                            <label for="modalTime" class="field-label">Pilihan Waktu</label>
+                            <select id="modalTime">
+                                <option value="Pagi (09.00 - 12.00 WIB)">Pagi (09.00 - 12.00 WIB)</option>
+                                <option value="Siang (13.00 - 16.00 WIB)">Siang (13.00 - 16.00 WIB)</option>
+                                <option value="Malam (19.00 - 21.00 WIB)">Malam (19.00 - 21.00 WIB)</option>
+                            </select>
+                        </div>
                     </div>
-                    <span class="font-mono text-[11px] px-2.5 py-1 bg-neutral-900 text-lime-400 rounded-lg font-bold">Resmi KosinAja</span>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                        Lanjut Konfirmasi Jadwal via WhatsApp
+                    </button>
                 </div>
-
-                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-neutral-900 hover:bg-black text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-neo">
-                    <span>Kirim & Konsultasi ke WhatsApp Admin</span>
-                    <span>&rarr;</span>
-                </button>
+                <div id="modalFormFeedback" class="form-feedback" role="status" aria-live="polite"></div>
             </form>
         </div>
-    </div>
+    </dialog>
 
-    <!-- SCRIPT LOGIC -->
     <script>
-        function openChecklistModal() {
-            const modal = document.getElementById('checklistModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
+        (function () {
+            const WA_NUMBER = "6285871444639";
+            const htmlEl = document.documentElement;
 
-        function closeChecklistModal() {
-            const modal = document.getElementById('checklistModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+            // Persist user's Siang/Malam theme choice across reloads
+            const themeToggle = document.getElementById("themeToggle");
+            const themeLabel = document.getElementById("themeLabel");
+            const iconSun = document.getElementById("themeIconSun");
+            const iconMoon = document.getElementById("themeIconMoon");
 
-        function calcChecklist() {
-            const checkedCount = document.querySelectorAll('#checklistModal input[type="checkbox"]:checked').length;
-            const scoreLabel = document.getElementById('checklistScore');
-            const badge = document.getElementById('checklistBadge');
-            
-            scoreLabel.textContent = `${checkedCount} / 5 Item Terpenuhi`;
-
-            if (checkedCount <= 2) {
-                badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-neutral-200 text-neutral-800';
-                badge.textContent = 'Perlu Template Awal';
-            } else if (checkedCount <= 4) {
-                badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-yellow-200 text-yellow-900';
-                badge.textContent = 'Siap Digitalisasi';
-            } else {
-                badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-lime-400 text-neutral-900 border border-neutral-900';
-                badge.textContent = 'Matang untuk Otomasi Penuh';
+            function applyTheme(mode) {
+                htmlEl.setAttribute("data-theme", mode);
+                const isDark = mode === "dark";
+                themeToggle.setAttribute("aria-pressed", String(isDark));
+                themeToggle.setAttribute("aria-label", isDark ? "Ubah ke mode siang" : "Ubah ke mode malam");
+                themeLabel.textContent = isDark ? "Siang" : "Malam";
+                iconSun.style.display = isDark ? "inline" : "none";
+                iconMoon.style.display = isDark ? "none" : "inline";
+                try {
+                    localStorage.setItem("kosinaja-theme", mode);
+                } catch (_) {}
             }
-        }
 
-        function contactWaChecklist() {
-            const checkedCount = document.querySelectorAll('#checklistModal input[type="checkbox"]:checked').length;
-            const msg = `Halo KosinAja, saya sudah mengisi Checklist Kesiapan Kos dengan hasil ${checkedCount} dari 5 item terpenuhi. Saya ingin konsultasi aktivasi dan digitalisasi operasional kos saya.`;
-            const waNumber = "6285871444639";
-            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank');
-            closeChecklistModal();
-        }
+            try {
+                const savedTheme = localStorage.getItem("kosinaja-theme");
+                if (savedTheme === "dark" || savedTheme === "light") {
+                    applyTheme(savedTheme);
+                }
+            } catch (_) {}
 
-        function openSetupModal() {
-            const modal = document.getElementById('setupModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
+            themeToggle.addEventListener("click", function () {
+                const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                applyTheme(next);
+            });
 
-        function closeSetupModal() {
-            const modal = document.getElementById('setupModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+            // Mobile menu sheet with Escape close and focus return
+            const menuToggleBtn = document.getElementById("menuToggleBtn");
+            const menuMobile = document.getElementById("menuMobile");
 
-        function submitSetupOrder(e) {
-            e.preventDefault();
-            const kosName = document.getElementById('inputKosName').value;
-            const ownerName = document.getElementById('inputOwnerName').value;
-            const roomCount = document.getElementById('inputRoomCount').value;
-            const dataFormat = document.getElementById('inputDataFormat').value;
-
-            const message = `Halo KosinAja, saya tertarik mengaktifkan *Sistem Informasi Manajemen Rumah Kos (Core Offer)* berdasarkan Paket Template Awal Operasional Kos.\n\n` +
-                `• Nama Kos: ${kosName}\n` +
-                `• Nama Pengelola: ${ownerName}\n` +
-                `• Jumlah Kamar: ${roomCount} Kamar\n` +
-                `• Kondisi Catatan Saat Ini: ${dataFormat}\n\n` +
-                `Mohon informasi langkah aktivasi dan konsultasi sistem otomasi dashboard KosinAja.`;
-
-            const waNumber = "6285871444639";
-            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
-            closeSetupModal();
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeSetupModal();
-                closeChecklistModal();
+            function closeMobileMenu(returnFocus) {
+                if (!menuMobile.classList.contains("is-open")) return;
+                menuMobile.classList.remove("is-open");
+                menuToggleBtn.setAttribute("aria-expanded", "false");
+                if (returnFocus) menuToggleBtn.focus();
             }
-        });
+
+            menuToggleBtn.addEventListener("click", function () {
+                const isOpen = menuMobile.classList.toggle("is-open");
+                menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            document.querySelectorAll(".mobile-nav-item").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    closeMobileMenu(false);
+                });
+            });
+
+            // ARIA tabs for the interactive Kosan simulation board
+            const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+            const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+            function activateTab(targetTab, moveFocus) {
+                tabs.forEach(function (tab) {
+                    const selected = tab === targetTab;
+                    tab.setAttribute("aria-selected", String(selected));
+                    tab.setAttribute("tabindex", selected ? "0" : "-1");
+                });
+                panels.forEach(function (panel) {
+                    panel.hidden = panel.id !== targetTab.getAttribute("aria-controls");
+                });
+                if (moveFocus) targetTab.focus();
+            }
+
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener("click", function () {
+                    activateTab(tab, false);
+                });
+                tab.addEventListener("keydown", function (e) {
+                    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                        e.preventDefault();
+                        activateTab(tabs[(index + 1) % tabs.length], true);
+                    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
+                    }
+                });
+            });
+
+            // Empty, loading, error, and populated states on the simulation board
+            const stateChips = Array.from(document.querySelectorAll(".state-chip"));
+            const boardNotice = document.getElementById("boardStateNotice");
+            const boardContent = document.getElementById("boardInteractiveContent");
+
+            function setBoardState(state) {
+                stateChips.forEach(function (chip) {
+                    chip.setAttribute("aria-pressed", String(chip.dataset.state === state));
+                });
+
+                if (state === "ready") {
+                    boardNotice.style.display = "none";
+                    boardNotice.innerHTML = "";
+                    boardContent.style.display = "block";
+                    return;
+                }
+
+                boardContent.style.display = "none";
+                boardNotice.style.display = "block";
+
+                if (state === "empty") {
+                    boardNotice.innerHTML =
+                        '<div class="ui-state-box">' +
+                        '<h3>Belum Ada Unit Kamar yang Terdaftar</h3>' +
+                        '<p>Akun pengelola baru dimulai dari papan kosong seperti ini. Saat sesi live demo, pendamping memandu Anda menambahkan nomor kamar, harga sewa, fasilitas, dan aturan kos pertama Anda.</p>' +
+                        '<button type="button" id="restoreFromEmptyBtn" class="btn btn-courtyard">Isi Contoh Kamar Kos</button>' +
+                        '</div>';
+                    document.getElementById("restoreFromEmptyBtn").addEventListener("click", function () {
+                        setBoardState("ready");
+                    });
+                } else if (state === "loading") {
+                    boardNotice.innerHTML =
+                        '<div class="ui-state-box">' +
+                        '<h3>Sedang Memuat Data Kamar &amp; Tagihan...</h3>' +
+                        '<p>Menyinkronkan status ketersediaan unit, bukti transfer penghuni, dan rekap kas bulanan kos Anda.</p>' +
+                        '<button type="button" id="finishLoadBtn" class="btn btn-secondary">Tampilkan Data Sekarang</button>' +
+                        '</div>';
+                    document.getElementById("finishLoadBtn").addEventListener("click", function () {
+                        setBoardState("ready");
+                    });
+                } else if (state === "error") {
+                    boardNotice.innerHTML =
+                        '<div class="ui-state-box" style="border-color:var(--status-err-text);">' +
+                        '<h3>Koneksi Terputus Saat Memuat Data Kamar</h3>' +
+                        '<p>Data kamar dan lampiran bukti transfer gagal dimuat karena jaringan tidak stabil. Periksa koneksi internet Anda lalu muat ulang papan kendali.</p>' +
+                        '<button type="button" id="retryBoardBtn" class="btn btn-primary">Muat Ulang Data Kamar</button>' +
+                        '</div>';
+                    document.getElementById("retryBoardBtn").addEventListener("click", function () {
+                        setBoardState("ready");
+                    });
+                }
+            }
+
+            stateChips.forEach(function (chip) {
+                chip.addEventListener("click", function () {
+                    setBoardState(chip.dataset.state);
+                });
+            });
+
+            // Interactive room toggle, 1-click booking approval, payment verification, and complaint check
+            const room101Badge = document.getElementById("room101Badge");
+            const toggleRoom101Btn = document.getElementById("toggleRoom101Btn");
+            let room101Occupied = false;
+
+            toggleRoom101Btn.addEventListener("click", function () {
+                room101Occupied = !room101Occupied;
+                if (room101Occupied) {
+                    room101Badge.textContent = "Terisi";
+                    room101Badge.className = "status-pill status-occupied";
+                    toggleRoom101Btn.textContent = "Ubah Status ke Siap Disewa";
+                } else {
+                    room101Badge.textContent = "Siap Disewa";
+                    room101Badge.className = "status-pill status-ready";
+                    toggleRoom101Btn.textContent = "Ubah Status ke Terisi";
+                }
+            });
+
+            const bookingStatusBadge = document.getElementById("bookingStatusBadge");
+            const bookingResultNote = document.getElementById("bookingResultNote");
+            document.getElementById("approveBookingBtn").addEventListener("click", function () {
+                bookingStatusBadge.textContent = "Disetujui • Akun Aktif";
+                bookingStatusBadge.className = "status-pill status-ready";
+                bookingResultNote.innerHTML =
+                    "<strong>Kontrak Digital Terbit:</strong> Akun penghuni otomatis aktif. Ringkasan kontrak mencatat durasi 6 bulan, nilai Rp1.450.000/bulan, dan ketentuan denda keterlambatan jika melewati jatuh tempo.";
+            });
+
+            document.getElementById("rejectBookingBtn").addEventListener("click", function () {
+                bookingStatusBadge.textContent = "Permohonan Ditolak";
+                bookingStatusBadge.className = "status-pill status-err";
+                bookingResultNote.textContent =
+                    "Permohonan ditolak satu tombol dan status Kamar 101 tetap terbuka sebagai Siap Disewa di halaman katalog publik.";
+            });
+
+            const invoiceStatusBadge = document.getElementById("invoiceStatusBadge");
+            const verifyPaymentBtn = document.getElementById("verifyPaymentBtn");
+            let paymentVerified = false;
+
+            verifyPaymentBtn.addEventListener("click", function () {
+                paymentVerified = !paymentVerified;
+                if (paymentVerified) {
+                    invoiceStatusBadge.textContent = "Lunas • Resi Terbit";
+                    invoiceStatusBadge.className = "status-pill status-ready";
+                    verifyPaymentBtn.textContent = "Batalkan Simulasi Verifikasi";
+                } else {
+                    invoiceStatusBadge.textContent = "Bukti Transfer Masuk";
+                    invoiceStatusBadge.className = "status-pill status-warn";
+                    verifyPaymentBtn.textContent = "Verifikasi & Terbitkan Bukti Lunas Digital";
+                }
+            });
+
+            const complaintBadge = document.getElementById("complaintBadge");
+            const resolveComplaintBtn = document.getElementById("resolveComplaintBtn");
+            let complaintDone = false;
+
+            resolveComplaintBtn.addEventListener("click", function () {
+                complaintDone = !complaintDone;
+                if (complaintDone) {
+                    complaintBadge.textContent = "Perbaikan Selesai";
+                    complaintBadge.className = "status-pill status-ready";
+                    resolveComplaintBtn.textContent = "Kembalikan ke Status Dicek";
+                } else {
+                    complaintBadge.textContent = "Sedang Dicek";
+                    complaintBadge.className = "status-pill status-warn";
+                    resolveComplaintBtn.textContent = "Tandai Perbaikan Selesai";
+                }
+            });
+
+            // Room-count mapper matching exact PDF tiers (Starter <=15, Pro Mitra <=50, Enterprise >50)
+            const roomRangeInput = document.getElementById("roomRangeInput");
+            const roomCountLabel = document.getElementById("roomCountLabel");
+            const recPlanName = document.getElementById("recPlanName");
+            const recPlanPrice = document.getElementById("recPlanPrice");
+            const recPlanReason = document.getElementById("recPlanReason");
+            const rowStarter = document.getElementById("rowStarter");
+            const rowPro = document.getElementById("rowPro");
+            const rowEnterprise = document.getElementById("rowEnterprise");
+
+            function updatePackageMapping() {
+                const count = parseInt(roomRangeInput.value, 10) || 1;
+                const selectedNoteEl = document.querySelector('input[name="catatanSaatIni"]:checked');
+                const noteMethod = selectedNoteEl ? selectedNoteEl.value.toLowerCase() : "catatan manual";
+
+                roomCountLabel.textContent = (count >= 80 ? "80+" : String(count)) + " Kamar";
+                rowStarter.classList.remove("is-matched");
+                rowPro.classList.remove("is-matched");
+                rowEnterprise.classList.remove("is-matched");
+
+                if (count <= 15) {
+                    recPlanName.textContent = "Paket Starter";
+                    recPlanPrice.innerHTML = 'Rp49.000<span style="font-size:1rem; font-family:\'Plus Jakarta Sans\',sans-serif; font-weight:500; color:var(--text-secondary);"> / bulan</span>';
+                    recPlanReason.textContent =
+                        "Pas untuk pengelolaan " + count + " kamar (kapasitas khusus hingga 15 kamar). Saat sesi Rp29.000 nanti, tim kami memandu peralihan dari " + noteMethod + " ke dashboard rapi.";
+                    rowStarter.classList.add("is-matched");
+                } else if (count <= 50) {
+                    recPlanName.textContent = "Paket Pro Mitra";
+                    recPlanPrice.innerHTML = 'Rp129.000<span style="font-size:1rem; font-family:\'Plus Jakarta Sans\',sans-serif; font-weight:500; color:var(--text-secondary);"> / bulan</span>';
+                    recPlanReason.textContent =
+                        "Dirancang untuk skala " + count + " kamar (kapasitas hingga 50 kamar). Cocok untuk merapikan antrean bukti transfer, keluhan fasilitas, dan kontrak dari " + noteMethod + ".";
+                    rowPro.classList.add("is-matched");
+                } else {
+                    recPlanName.textContent = "Paket Enterprise";
+                    recPlanPrice.innerHTML = 'Rp299.000<span style="font-size:1rem; font-family:\'Plus Jakarta Sans\',sans-serif; font-weight:500; color:var(--text-secondary);"> / bulan</span>';
+                    recPlanReason.textContent =
+                        "Layanan penuh tanpa batasan jumlah kamar untuk properti skala besar (" + (count >= 80 ? "80+" : count) + " kamar) agar pemantauan tagihan dan laporan kas bulanan terpusat.";
+                    rowEnterprise.classList.add("is-matched");
+                }
+            }
+
+            roomRangeInput.addEventListener("input", updatePackageMapping);
+            document.querySelectorAll('input[name="catatanSaatIni"]').forEach(function (radio) {
+                radio.addEventListener("change", updatePackageMapping);
+            });
+
+            document.getElementById("applyMapperToFormBtn").addEventListener("click", function () {
+                const count = parseInt(roomRangeInput.value, 10) || 12;
+                const selectedNoteEl = document.querySelector('input[name="catatanSaatIni"]:checked');
+                document.getElementById("kosRooms").value = count;
+                if (selectedNoteEl && !document.getElementById("kosChallenge").value) {
+                    document.getElementById("kosChallenge").value = "Peralihan dari " + selectedNoteEl.value.toLowerCase();
+                }
+                document.getElementById("daftar-sesi").scrollIntoView({ behavior: "smooth" });
+                document.getElementById("ownerName").focus({ preventScroll: true });
+            });
+
+            // Dialog modal controls with focus return
+            const bookingDialog = document.getElementById("bookingDialog");
+            const openDialogHeaderBtn = document.getElementById("openDialogHeaderBtn");
+            const closeDialogBtn = document.getElementById("closeDialogBtn");
+            let lastDialogTrigger = null;
+
+            openDialogHeaderBtn.addEventListener("click", function () {
+                lastDialogTrigger = openDialogHeaderBtn;
+                document.getElementById("modalRooms").value = roomRangeInput.value;
+                if (typeof bookingDialog.showModal === "function") {
+                    bookingDialog.showModal();
+                } else {
+                    bookingDialog.setAttribute("open", "");
+                }
+            });
+
+            function closeBookingDialog() {
+                if (typeof bookingDialog.close === "function" && bookingDialog.open) {
+                    bookingDialog.close();
+                } else {
+                    bookingDialog.removeAttribute("open");
+                }
+                if (lastDialogTrigger) lastDialogTrigger.focus();
+            }
+
+            closeDialogBtn.addEventListener("click", closeBookingDialog);
+            bookingDialog.addEventListener("click", function (e) {
+                if (e.target === bookingDialog) closeBookingDialog();
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    closeMobileMenu(true);
+                }
+            });
+
+            // Accessible validation and WhatsApp booking link builder
+            function getRecommendedTierText(rooms) {
+                if (rooms <= 15) return "Paket Starter (Rp49.000/bulan, s.d. 15 kamar)";
+                if (rooms <= 50) return "Paket Pro Mitra (Rp129.000/bulan, s.d. 50 kamar)";
+                return "Paket Enterprise (Rp299.000/bulan, tanpa batas kamar)";
+            }
+
+            function handleBookingSubmit(config) {
+                const nameVal = config.nameInput.value.trim();
+                const kosVal = config.kosInput.value.trim();
+                const roomsVal = parseInt(config.roomsInput.value, 10);
+                let valid = true;
+
+                if (!nameVal) {
+                    config.nameErr.classList.add("is-visible");
+                    config.nameInput.setAttribute("aria-invalid", "true");
+                    valid = false;
+                } else {
+                    config.nameErr.classList.remove("is-visible");
+                    config.nameInput.removeAttribute("aria-invalid");
+                }
+
+                if (!kosVal) {
+                    config.kosErr.classList.add("is-visible");
+                    config.kosInput.setAttribute("aria-invalid", "true");
+                    valid = false;
+                } else {
+                    config.kosErr.classList.remove("is-visible");
+                    config.kosInput.removeAttribute("aria-invalid");
+                }
+
+                if (!roomsVal || roomsVal < 1) {
+                    config.roomsErr.classList.add("is-visible");
+                    config.roomsInput.setAttribute("aria-invalid", "true");
+                    valid = false;
+                } else {
+                    config.roomsErr.classList.remove("is-visible");
+                    config.roomsInput.removeAttribute("aria-invalid");
+                }
+
+                if (!valid) {
+                    const firstInvalid = [config.nameInput, config.kosInput, config.roomsInput].find(function (el) {
+                        return el.getAttribute("aria-invalid") === "true";
+                    });
+                    if (firstInvalid) firstInvalid.focus();
+                    return;
+                }
+
+                const lines = [
+                    "Halo KosinAja, saya ingin menjadwalkan *Sesi Konsultasi & Demo Langsung Website Manajemen Kos (Rp29.000)*.",
+                    "",
+                    "• Nama Pengelola: " + nameVal,
+                    "• Nama Kos & Kota: " + kosVal,
+                    "• Jumlah Kamar Aktif: " + roomsVal + " kamar",
+                    "• Estimasi Skala Paket: " + getRecommendedTierText(roomsVal),
+                    "• Waktu Sesi Pilihan: " + config.timeSelect.value
+                ];
+
+                if (config.challengeInput && config.challengeInput.value.trim()) {
+                    lines.push("• Catatan Kendala: " + config.challengeInput.value.trim());
+                }
+
+                lines.push("", "Mohon info jadwal pendamping yang tersedia. Terima kasih.");
+
+                const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+                config.feedbackEl.textContent =
+                    "Permintaan jadwal untuk " + kosVal + " siap dikirim. Membuka WhatsApp resmi KosinAja...";
+                config.feedbackEl.classList.add("is-visible");
+                window.open(waUrl, "_blank", "noopener,noreferrer");
+            }
+
+            document.getElementById("inlineBookingForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                handleBookingSubmit({
+                    nameInput: document.getElementById("ownerName"),
+                    nameErr: document.getElementById("ownerNameErr"),
+                    kosInput: document.getElementById("kosName"),
+                    kosErr: document.getElementById("kosNameErr"),
+                    roomsInput: document.getElementById("kosRooms"),
+                    roomsErr: document.getElementById("kosRoomsErr"),
+                    timeSelect: document.getElementById("sessionTime"),
+                    challengeInput: document.getElementById("kosChallenge"),
+                    feedbackEl: document.getElementById("inlineFormFeedback")
+                });
+            });
+
+            document.getElementById("modalBookingForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                handleBookingSubmit({
+                    nameInput: document.getElementById("modalOwnerName"),
+                    nameErr: document.getElementById("modalOwnerErr"),
+                    kosInput: document.getElementById("modalKosName"),
+                    kosErr: document.getElementById("modalKosErr"),
+                    roomsInput: document.getElementById("modalRooms"),
+                    roomsErr: document.getElementById("modalRoomsErr"),
+                    timeSelect: document.getElementById("modalTime"),
+                    challengeInput: null,
+                    feedbackEl: document.getElementById("modalFormFeedback")
+                });
+            });
+        })();
     </script>
 </body>
 </html>

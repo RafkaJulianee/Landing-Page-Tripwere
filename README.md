@@ -1,57 +1,38 @@
-# Landing Page: Paket Aktivasi & Setup Awal Sistem Informasi Manajemen Rumah Kos
+# Landing Page Tripwire KosinAja: Sesi Konsultasi & Demo Langsung (Rp29.000)
 
-Landing page kreatif, modern, responsif, dan berkonversi tinggi untuk penawaran:
-**Paket Aktivasi & Setup Awal Sistem Informasi Manajemen Rumah Kos — Rp99.000 (Sekali Beli)**
+Halaman arahan (*landing page*) mandiri untuk penawaran langkah awal pemilik kos:
+**Sesi Konsultasi & Demo Langsung Website Manajemen Kos (Rp29.000 untuk satu kali sesi privat).**
 
----
+## Ringkasan Materi & Fitur Halaman
 
-## 🚀 Fitur Unggulan & Elemen Kreatif
+1. **Papan Simulasi Kendali Kos Interaktif**
+   - Tab simulasi 3 alur utama: pengaturan unit kamar (status siap disewa atau terisi), persetujuan pengajuan sewa satu tombol beserta ringkasan kontrak digital, serta verifikasi bukti transfer dan laporan keluhan berlampir foto lokasi.
+   - Mendukung pengujian 4 kondisi tampilan data secara langsung: *Data Contoh*, *Kosong*, *Memuat*, dan *Gangguan*.
 
-1. **Desain Visual Modern & Clean (PropTech Aesthetic)**
-   - Menggunakan kombinasi warna emerald green, navy slate, dan aksen warm amber yang memberi kesan terpercaya, profesional, dan menguntungkan.
-   - Tipografi modern menggunakan *Plus Jakarta Sans*.
-   - Responsive total (Mobile, Tablet, Desktop) dengan *Tailwind CSS*.
+2. **Empat Agenda Sesi Konsultasi & Live Demo**
+   - Simulasi alur website manajemen kos dari pendaftaran akun pengelola, katalog publik, fasilitas gedung/kamar, hingga tata tertib tertulis.
+   - Uji coba pengelolaan pengajuan sewa satu tombol hingga penerbitan ringkasan kontrak digital (durasi tinggal, total nilai bayar, dan denda keterlambatan).
+   - Simulasi penagihan sewa bulanan, verifikasi bukti transfer menjadi status lunas otomatis, penanganan laporan kerusakan fasilitas, dan laporan keuangan bulanan.
+   - Diskusi privat pemetaan jumlah kamar aktif dan rekomendasi paket berlangganan website.
 
-2. **Simulasi / Demo Antarmuka Interaktif (Owner vs Tenant Preview)**
-   - Tab 1: **Tampilan Pengelola (Owner Kos)** — Simulasi real-time denah kamar (Kamar 101, 102, 103, 204 Jatuh Tempo, 205 Kosong), ringkasan okupansi, tagihan jatuh tempo, dan tombol simulasi reminder invoice via WhatsApp.
-   - Tab 2: **Portal Mandiri (Anak Kos)** — Menampilkan status sewa lunas, kontrak digital, dan form tiket pengaduan kerusakan fasilitas tanpa mengganggu chat pribadi pengelola.
+3. **Alat Pemetaan Skala Kamar & Daftar Paket Utama (Core Offer)**
+   - Penggeser jumlah kamar aktif (1 hingga 80+ kamar) dan pilihan metode pencatatan saat ini untuk memetakan kecocokan paket:
+     - **Paket Starter:** Rp49.000/bulan (hingga 15 kamar)
+     - **Paket Pro Mitra:** Rp129.000/bulan (hingga 50 kamar)
+     - **Paket Enterprise:** Rp299.000/bulan (tanpa batasan jumlah kamar)
 
-3. **Kalkulator Efisiensi & Hemat Waktu Interaktif**
-   - Slider interaktif (3 s/d 50 kamar) untuk menghitung berapa jam waktu dan estimasi nilai rupiah yang dihemat setiap bulan dengan sistem digital.
+4. **Tema Hunian Kos (Mode Siang & Malam)**
+   - Palet krem pasir, hijau halaman kos, dan terakota genteng yang telah diverifikasi memenuhi rasio kontras WCAG AA pada kedua mode tampilan.
+   - Tanpa skrip pihak ketiga yang menghambat pemuatan awal di `<head>`.
 
-4. **Struktur Copywriting Berorientasi Konversi Tinggi (AIDA + PAS Framework)**
-   - **Hook & Hero Section**: Problem-solution bridge & penawaran paket Rp99.000.
-   - **Realita / Pain Points Juragan Kos**: Komparasi visual antara *Cara Lama Manual* (buku catatan hilang, chat WA tenggelam) vs *Solusi Paket Setup Rp99.000*.
-   - **4 Fondasi Utama**: Akun Admin Terisolasi, Input Data Awal Kamar & Penghuni, Kontrak Digital & Alur Penagihan, serta Akses Mandiri Penghuni.
-   - **Alasan Memilih**: Highlight "tidak perlu habiskan akhir pekan utak-atik sistem".
-   - **3 Langkah Praktis**: Cara kerja dari transfer sampai akun aktif dalam 24 jam.
-   - **Testimoni Sosial**: Cerita sukses pemilik kos di Jogja, Malang, dan Bandung.
-   - **Pricing Card Berdampak Tinggi**: Penawaran promo coret (Rp350.000 -> Rp99.000) + Bonus Template SOP Kos Digital.
-   - **Pusat FAQ**: Menjawab keraguan calon pembeli yang gaptek atau khawatir biaya tersembunyi.
-   - **Sticky Bottom Action Bar**: Tombol cepat untuk konversi dari posisi scroll manapun.
+## Cara Menjalankan
 
-5. **WhatsApp Order Generator Modal**
-   - Pengunjung mengisi nama kos, nama pemilik, jumlah kamar, kota, dan catatan tambahan.
-   - Sistem langsung merangkai pesan pesanan resmi dan membuka aplikasi WhatsApp (`wa.me`) secara otomatis.
+Buka berkas `index.html` secara langsung di peramban (Chrome, Edge, Firefox, atau Safari), atau jalankan melalui server statis lokal.
 
----
+## Mengubah Nomor WhatsApp Admin
 
-## 🛠️ Cara Menjalankan & Membuka
-
-Halaman ini dibuat mandiri (*standalone single-page*) tanpa perlu instalasi `npm` atau build tool rumit:
-
-1. **Buka Langsung:**
-   - Cukup klik dua kali file `index.html` untuk langsung melihatnya di browser (Google Chrome, Microsoft Edge, Safari, Firefox).
-2. **Deploy Gratis (Opsional):**
-   - Unggah folder ini ke **Netlify Drop**, **Vercel**, atau **GitHub Pages** untuk langsung live online dengan domain Anda sendiri.
-
----
-
-## 📱 Mengubah Nomor WhatsApp Admin
-
-Buka file `index.html`, scroll ke bagian bawah (sekitar baris 1492), lalu ganti nomor berikut dengan nomor WhatsApp bisnis Anda:
+Buka `index.html`, cari konstanta `WA_NUMBER` pada bagian `<script>`, lalu sesuaikan nomor tujuan menggunakan kode negara `62` tanpa tanda tambah:
 
 ```javascript
-// Ganti nomor WhatsApp admin bila dibutuhkan (gunakan kode negara 62 untuk Indonesia tanpa tanda +)
-const waNumber = "6281234567890";
+const WA_NUMBER = "6285871444639";
 ```
