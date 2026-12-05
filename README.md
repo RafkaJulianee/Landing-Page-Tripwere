@@ -29,9 +29,9 @@ Halaman arahan (*landing page*) mandiri untuk penawaran langkah awal pemilik kos
 
 Buka berkas `index.html` secara langsung di peramban (Chrome, Edge, Firefox, atau Safari), atau jalankan melalui server statis lokal.
 
-## Mengubah Nomor WhatsApp Admin
+## Nomor WhatsApp Konsultasi
 
-Buka `index.html`, cari konstanta `WA_NUMBER` pada bagian `<script>`, lalu sesuaikan nomor tujuan menggunakan kode negara `62` tanpa tanda tambah:
+Seluruh tombol konsultasi dan penjadwalan sesi mengarah langsung ke nomor WhatsApp `085871444639` (`https://wa.me/6285871444639`). Untuk mengubah nomor tujuan, sesuaikan tautan `wa.me/6285871444639` dan konstanta `WA_NUMBER` pada `index.html`:
 
 ```javascript
 const WA_NUMBER = "6285871444639";

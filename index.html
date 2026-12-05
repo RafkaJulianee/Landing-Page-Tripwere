@@ -1076,14 +1076,19 @@
             border-bottom: 1.5px dashed var(--border-strong);
         }
 
-        .receipt-form-pane {
+        .wa-direct-pane {
             padding: 1.6rem 1.35rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1rem;
+        .wa-contact-box {
+            padding: 1rem 1.15rem;
+            background-color: var(--bg-canvas);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-card);
+            margin-bottom: 1.15rem;
         }
 
         .field-label {
@@ -1091,38 +1096,6 @@
             font-weight: 700;
             font-size: 0.88rem;
             margin-bottom: 0.35rem;
-        }
-
-        .field-error {
-            display: none;
-            margin-top: 0.35rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--status-err-text);
-            background-color: var(--status-err-bg);
-            padding: 0.35rem 0.6rem;
-            border-radius: var(--radius-tag);
-            border: 1px solid var(--status-err-text);
-        }
-
-        .field-error.is-visible {
-            display: block;
-        }
-
-        .form-feedback {
-            display: none;
-            margin-top: 1rem;
-            padding: 0.85rem 1rem;
-            border-radius: var(--radius-tag);
-            background-color: var(--bg-courtyard);
-            color: var(--brand-green);
-            border: 1.5px solid var(--brand-green);
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .form-feedback.is-visible {
-            display: block;
         }
 
         /* Honest compact footer (not a 4-column template) */
@@ -1158,36 +1131,6 @@
 
         .footer-links a:hover {
             color: var(--text-primary);
-        }
-
-        /* Native dialog modal for quick header booking */
-        dialog.booking-dialog {
-            width: calc(100% - 1.5rem);
-            max-width: 520px;
-            border: 2px solid var(--border-strong);
-            border-radius: var(--radius-panel);
-            background-color: var(--bg-surface);
-            color: var(--text-primary);
-            padding: 0;
-            box-shadow: var(--shadow-elevated);
-        }
-
-        dialog.booking-dialog::backdrop {
-            background-color: rgba(23, 20, 18, 0.65);
-        }
-
-        .dialog-head {
-            padding: 1.1rem 1.25rem;
-            background-color: var(--bg-plaster);
-            border-bottom: 1.5px solid var(--border-strong);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
-
-        .dialog-body {
-            padding: 1.25rem;
         }
 
         /* State 2: Tablet and small-laptop reflow (640px to 1023px) */
@@ -1296,7 +1239,7 @@
                 padding: 2.25rem 2rem;
             }
 
-            .receipt-form-pane {
+            .wa-direct-pane {
                 padding: 2.25rem 2rem;
             }
         }
@@ -1338,9 +1281,9 @@
                     <span id="themeLabel">Malam</span>
                 </button>
 
-                <button type="button" class="btn btn-primary header-cta-desktop" id="openDialogHeaderBtn">
-                    Jadwalkan Sesi Rp29.000
-                </button>
+                <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20konsultasi%20dan%20menjadwalkan%20Sesi%20Konsultasi%20%26%20Demo%20Langsung%20Website%20Manajemen%20Kos%20(Rp29.000)." target="_blank" rel="noopener noreferrer" class="btn btn-primary header-cta-desktop">
+                    Konsultasi via WhatsApp
+                </a>
 
                 <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="menuMobile">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -1358,8 +1301,8 @@
                 <a href="#hitung-paket" class="mobile-nav-item">Peta Paket Kamar</a>
                 <a href="#tanya-jawab" class="mobile-nav-item">Tanya Jawab</a>
             </div>
-            <a href="#daftar-sesi" class="btn btn-primary mobile-nav-item" style="width:100%;">
-                Jadwalkan Sesi Privat Rp29.000
+            <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20konsultasi%20dan%20menjadwalkan%20Sesi%20Konsultasi%20%26%20Demo%20Langsung%20Website%20Manajemen%20Kos%20(Rp29.000)." target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-nav-item" style="width:100%;">
+                Konsultasi &amp; Jadwalkan via WhatsApp
             </a>
         </nav>
     </header>
@@ -1389,8 +1332,8 @@
                     </div>
 
                     <div class="hero-actions">
-                        <a href="#daftar-sesi" class="btn btn-primary">
-                            Pesan Jadwal Sesi Rp29.000
+                        <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20konsultasi%20dan%20menjadwalkan%20Sesi%20Konsultasi%20%26%20Demo%20Langsung%20Website%20Manajemen%20Kos%20(Rp29.000)." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            Konsultasi &amp; Jadwalkan via WhatsApp
                         </a>
                         <a href="#empat-agenda" class="btn btn-secondary">
                             Lihat 4 Agenda Praktik
@@ -1754,9 +1697,9 @@
                         <div style="padding:0.85rem 1rem; background-color:var(--bg-canvas); border:1px solid var(--border-subtle); border-radius:var(--radius-tag); font-size:0.86rem; margin-bottom:1.1rem;">
                             <strong>Langkah aman pertama:</strong> Ikuti dulu Sesi Konsultasi &amp; Demo seharga <span class="tabular">Rp29.000</span> untuk memastikan fitur paket ini benar-benar menjawab kebutuhan properti Anda.
                         </div>
-                        <button type="button" id="applyMapperToFormBtn" class="btn btn-primary" style="width:100%;">
-                            Bawa Data Ini ke Jadwal Sesi Rp29.000
-                        </button>
+                        <a id="waMapperLink" href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20konsultasi%20Sesi%20Demo%20Website%20Manajemen%20Kos%20(Rp29.000)%20untuk%20kos%2012%20kamar%20(estimasi%20Paket%20Starter)." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+                            Konsultasikan Skala Kamar Ini via WhatsApp
+                        </a>
                     </div>
                 </div>
 
@@ -1887,55 +1830,21 @@
                         </ul>
                     </div>
 
-                    <div class="receipt-form-pane">
-                        <h3 style="font-size:1.3rem; margin-bottom:0.35rem;">Isi Data Singkat untuk Atur Jadwal</h3>
-                        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.25rem;">
-                            Detail ini dikirim ke WhatsApp resmi KosinAja (<span class="tabular">0858-7144-4639</span>) agar tim pendamping menyiapkan simulasi sesuai skala kos Anda.
+                    <div class="wa-direct-pane">
+                        <h3 style="font-size:1.35rem; margin-bottom:0.45rem;">Langsung Chat Tim Pendamping KosinAja</h3>
+                        <p style="font-size:0.94rem; color:var(--text-secondary); margin-bottom:1.15rem;">
+                            Tidak perlu mengisi formulir panjang. Klik tombol di bawah untuk langsung terhubung ke WhatsApp resmi kami, sampaikan jumlah kamar kos Anda, dan pilih jam sesi privat yang paling luang.
                         </p>
 
-                        <form id="inlineBookingForm" novalidate>
-                            <div class="form-grid">
-                                <div class="form-grid form-grid-2">
-                                    <div>
-                                        <label for="ownerName" class="field-label">Nama Pemilik / Pengelola Kos *</label>
-                                        <input type="text" id="ownerName" name="ownerName" placeholder="Contoh: Ibu Ratna" autocomplete="name" required>
-                                        <div id="ownerNameErr" class="field-error" role="alert">Mohon isi nama Anda terlebih dahulu.</div>
-                                    </div>
-                                    <div>
-                                        <label for="kosName" class="field-label">Nama Kos &amp; Kota Lokasi *</label>
-                                        <input type="text" id="kosName" name="kosName" placeholder="Contoh: Kos Melati, Bandung" required>
-                                        <div id="kosNameErr" class="field-error" role="alert">Mohon cantumkan nama kos atau kotanya.</div>
-                                    </div>
-                                </div>
+                        <div class="wa-contact-box">
+                            <div style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Nomor WhatsApp Konsultasi Resmi</div>
+                            <div style="font-size:1.35rem; font-weight:700; margin-top:0.15rem;" class="tabular">085871444639</div>
+                            <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:0.2rem;">Aktif melayani penjadwalan sesi konsultasi &amp; live demo privat</div>
+                        </div>
 
-                                <div class="form-grid form-grid-2">
-                                    <div>
-                                        <label for="kosRooms" class="field-label">Jumlah Kamar Aktif *</label>
-                                        <input type="number" id="kosRooms" name="kosRooms" min="1" max="500" value="12" class="tabular" required>
-                                        <div id="kosRoomsErr" class="field-error" role="alert">Masukkan jumlah kamar minimal 1 unit.</div>
-                                    </div>
-                                    <div>
-                                        <label for="sessionTime" class="field-label">Waktu Sesi yang Diinginkan</label>
-                                        <select id="sessionTime" name="sessionTime">
-                                            <option value="Pagi (09.00 - 12.00 WIB)">Pagi (09.00 - 12.00 WIB)</option>
-                                            <option value="Siang (13.00 - 16.00 WIB)">Siang (13.00 - 16.00 WIB)</option>
-                                            <option value="Malam (19.00 - 21.00 WIB)">Malam (19.00 - 21.00 WIB)</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label for="kosChallenge" class="field-label">Kendala Operasional yang Ingin Dibahas (Opsional)</label>
-                                    <input type="text" id="kosChallenge" name="kosChallenge" placeholder="Contoh: Rekap bukti transfer sering terlewat di chat">
-                                </div>
-
-                                <button type="submit" class="btn btn-primary" style="width:100%;">
-                                    Kirim Permintaan Sesi Rp29.000 ke WhatsApp
-                                </button>
-                            </div>
-
-                            <div id="inlineFormFeedback" class="form-feedback" role="status" aria-live="polite"></div>
-                        </form>
+                        <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20konsultasi%20dan%20menjadwalkan%20Sesi%20Konsultasi%20%26%20Demo%20Langsung%20Website%20Manajemen%20Kos%20(Rp29.000)." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%; font-size:1rem; padding:0.85rem 1.25rem;">
+                            Chat WhatsApp 085871444639 Sekarang
+                        </a>
                     </div>
                 </div>
             </div>
@@ -1955,57 +1864,10 @@
                 <a href="#empat-agenda">Agenda Demo</a>
                 <a href="#hitung-paket">Daftar Paket</a>
                 <a href="#tanya-jawab">Tanya Jawab</a>
-                <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20jadwal%20Sesi%20Konsultasi%20%26%20Demo%20Rp29.000." target="_blank" rel="noopener noreferrer" class="tabular">WhatsApp: 0858-7144-4639</a>
+                <a href="https://wa.me/6285871444639?text=Halo%20KosinAja%2C%20saya%20ingin%20konsultasi%20Sesi%20Demo%20Website%20Manajemen%20Kos%20(Rp29.000)." target="_blank" rel="noopener noreferrer" class="tabular">WhatsApp: 085871444639</a>
             </div>
         </div>
     </footer>
-
-    <dialog id="bookingDialog" class="booking-dialog" aria-labelledby="dialogTitle">
-        <div class="dialog-head">
-            <div>
-                <div style="font-size:0.78rem; font-weight:700; color:var(--brand-green);" class="tabular">Sesi Privat Rp29.000</div>
-                <h2 id="dialogTitle" style="font-size:1.2rem; margin:0;">Jadwalkan Konsultasi &amp; Live Demo</h2>
-            </div>
-            <button type="button" id="closeDialogBtn" class="theme-btn" aria-label="Tutup jendela pendaftaran">
-                Tutup
-            </button>
-        </div>
-        <div class="dialog-body">
-            <form id="modalBookingForm" novalidate>
-                <div class="form-grid">
-                    <div>
-                        <label for="modalOwnerName" class="field-label">Nama Pemilik / Pengelola Kos *</label>
-                        <input type="text" id="modalOwnerName" placeholder="Contoh: Bapak Hendra" required>
-                        <div id="modalOwnerErr" class="field-error" role="alert">Mohon isi nama Anda terlebih dahulu.</div>
-                    </div>
-                    <div>
-                        <label for="modalKosName" class="field-label">Nama Kos &amp; Kota *</label>
-                        <input type="text" id="modalKosName" placeholder="Contoh: Griya Asri, Yogyakarta" required>
-                        <div id="modalKosErr" class="field-error" role="alert">Mohon isi nama kos dan kotanya.</div>
-                    </div>
-                    <div class="form-grid form-grid-2">
-                        <div>
-                            <label for="modalRooms" class="field-label">Jumlah Kamar Aktif *</label>
-                            <input type="number" id="modalRooms" min="1" max="500" value="12" class="tabular" required>
-                            <div id="modalRoomsErr" class="field-error" role="alert">Minimal 1 kamar.</div>
-                        </div>
-                        <div>
-                            <label for="modalTime" class="field-label">Pilihan Waktu</label>
-                            <select id="modalTime">
-                                <option value="Pagi (09.00 - 12.00 WIB)">Pagi (09.00 - 12.00 WIB)</option>
-                                <option value="Siang (13.00 - 16.00 WIB)">Siang (13.00 - 16.00 WIB)</option>
-                                <option value="Malam (19.00 - 21.00 WIB)">Malam (19.00 - 21.00 WIB)</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width:100%;">
-                        Lanjut Konfirmasi Jadwal via WhatsApp
-                    </button>
-                </div>
-                <div id="modalFormFeedback" class="form-feedback" role="status" aria-live="polite"></div>
-            </form>
-        </div>
-    </dialog>
 
     <script>
         (function () {
@@ -2232,189 +2094,64 @@
             const rowStarter = document.getElementById("rowStarter");
             const rowPro = document.getElementById("rowPro");
             const rowEnterprise = document.getElementById("rowEnterprise");
+            const waMapperLink = document.getElementById("waMapperLink");
 
             function updatePackageMapping() {
                 const count = parseInt(roomRangeInput.value, 10) || 1;
                 const selectedNoteEl = document.querySelector('input[name="catatanSaatIni"]:checked');
                 const noteMethod = selectedNoteEl ? selectedNoteEl.value.toLowerCase() : "catatan manual";
+                const roomText = count >= 80 ? "80+" : String(count);
+                let planLabel = "Paket Starter (Rp49.000/bulan)";
 
-                roomCountLabel.textContent = (count >= 80 ? "80+" : String(count)) + " Kamar";
+                roomCountLabel.textContent = roomText + " Kamar";
                 rowStarter.classList.remove("is-matched");
                 rowPro.classList.remove("is-matched");
                 rowEnterprise.classList.remove("is-matched");
 
                 if (count <= 15) {
+                    planLabel = "Paket Starter (Rp49.000/bulan)";
                     recPlanName.textContent = "Paket Starter";
                     recPlanPrice.innerHTML = 'Rp49.000<span style="font-size:1rem; font-family:\'Plus Jakarta Sans\',sans-serif; font-weight:500; color:var(--text-secondary);"> / bulan</span>';
                     recPlanReason.textContent =
                         "Pas untuk pengelolaan " + count + " kamar (kapasitas khusus hingga 15 kamar). Saat sesi Rp29.000 nanti, tim kami memandu peralihan dari " + noteMethod + " ke dashboard rapi.";
                     rowStarter.classList.add("is-matched");
                 } else if (count <= 50) {
+                    planLabel = "Paket Pro Mitra (Rp129.000/bulan)";
                     recPlanName.textContent = "Paket Pro Mitra";
                     recPlanPrice.innerHTML = 'Rp129.000<span style="font-size:1rem; font-family:\'Plus Jakarta Sans\',sans-serif; font-weight:500; color:var(--text-secondary);"> / bulan</span>';
                     recPlanReason.textContent =
                         "Dirancang untuk skala " + count + " kamar (kapasitas hingga 50 kamar). Cocok untuk merapikan antrean bukti transfer, keluhan fasilitas, dan kontrak dari " + noteMethod + ".";
                     rowPro.classList.add("is-matched");
                 } else {
+                    planLabel = "Paket Enterprise (Rp299.000/bulan)";
                     recPlanName.textContent = "Paket Enterprise";
                     recPlanPrice.innerHTML = 'Rp299.000<span style="font-size:1rem; font-family:\'Plus Jakarta Sans\',sans-serif; font-weight:500; color:var(--text-secondary);"> / bulan</span>';
                     recPlanReason.textContent =
-                        "Layanan penuh tanpa batasan jumlah kamar untuk properti skala besar (" + (count >= 80 ? "80+" : count) + " kamar) agar pemantauan tagihan dan laporan kas bulanan terpusat.";
+                        "Layanan penuh tanpa batasan jumlah kamar untuk properti skala besar (" + roomText + " kamar) agar pemantauan tagihan dan laporan kas bulanan terpusat.";
                     rowEnterprise.classList.add("is-matched");
                 }
+
+                const waMsg =
+                    "Halo KosinAja, saya ingin konsultasi dan menjadwalkan Sesi Demo Langsung Website Manajemen Kos (Rp29.000). Saat ini kos saya memiliki sekitar " +
+                    roomText +
+                    " kamar (pencatatan via " +
+                    noteMethod +
+                    ", estimasi " +
+                    planLabel +
+                    ").";
+                waMapperLink.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMsg);
             }
 
             roomRangeInput.addEventListener("input", updatePackageMapping);
             document.querySelectorAll('input[name="catatanSaatIni"]').forEach(function (radio) {
                 radio.addEventListener("change", updatePackageMapping);
             });
-
-            document.getElementById("applyMapperToFormBtn").addEventListener("click", function () {
-                const count = parseInt(roomRangeInput.value, 10) || 12;
-                const selectedNoteEl = document.querySelector('input[name="catatanSaatIni"]:checked');
-                document.getElementById("kosRooms").value = count;
-                if (selectedNoteEl && !document.getElementById("kosChallenge").value) {
-                    document.getElementById("kosChallenge").value = "Peralihan dari " + selectedNoteEl.value.toLowerCase();
-                }
-                document.getElementById("daftar-sesi").scrollIntoView({ behavior: "smooth" });
-                document.getElementById("ownerName").focus({ preventScroll: true });
-            });
-
-            // Dialog modal controls with focus return
-            const bookingDialog = document.getElementById("bookingDialog");
-            const openDialogHeaderBtn = document.getElementById("openDialogHeaderBtn");
-            const closeDialogBtn = document.getElementById("closeDialogBtn");
-            let lastDialogTrigger = null;
-
-            openDialogHeaderBtn.addEventListener("click", function () {
-                lastDialogTrigger = openDialogHeaderBtn;
-                document.getElementById("modalRooms").value = roomRangeInput.value;
-                if (typeof bookingDialog.showModal === "function") {
-                    bookingDialog.showModal();
-                } else {
-                    bookingDialog.setAttribute("open", "");
-                }
-            });
-
-            function closeBookingDialog() {
-                if (typeof bookingDialog.close === "function" && bookingDialog.open) {
-                    bookingDialog.close();
-                } else {
-                    bookingDialog.removeAttribute("open");
-                }
-                if (lastDialogTrigger) lastDialogTrigger.focus();
-            }
-
-            closeDialogBtn.addEventListener("click", closeBookingDialog);
-            bookingDialog.addEventListener("click", function (e) {
-                if (e.target === bookingDialog) closeBookingDialog();
-            });
+            updatePackageMapping();
 
             document.addEventListener("keydown", function (e) {
                 if (e.key === "Escape") {
                     closeMobileMenu(true);
                 }
-            });
-
-            // Accessible validation and WhatsApp booking link builder
-            function getRecommendedTierText(rooms) {
-                if (rooms <= 15) return "Paket Starter (Rp49.000/bulan, s.d. 15 kamar)";
-                if (rooms <= 50) return "Paket Pro Mitra (Rp129.000/bulan, s.d. 50 kamar)";
-                return "Paket Enterprise (Rp299.000/bulan, tanpa batas kamar)";
-            }
-
-            function handleBookingSubmit(config) {
-                const nameVal = config.nameInput.value.trim();
-                const kosVal = config.kosInput.value.trim();
-                const roomsVal = parseInt(config.roomsInput.value, 10);
-                let valid = true;
-
-                if (!nameVal) {
-                    config.nameErr.classList.add("is-visible");
-                    config.nameInput.setAttribute("aria-invalid", "true");
-                    valid = false;
-                } else {
-                    config.nameErr.classList.remove("is-visible");
-                    config.nameInput.removeAttribute("aria-invalid");
-                }
-
-                if (!kosVal) {
-                    config.kosErr.classList.add("is-visible");
-                    config.kosInput.setAttribute("aria-invalid", "true");
-                    valid = false;
-                } else {
-                    config.kosErr.classList.remove("is-visible");
-                    config.kosInput.removeAttribute("aria-invalid");
-                }
-
-                if (!roomsVal || roomsVal < 1) {
-                    config.roomsErr.classList.add("is-visible");
-                    config.roomsInput.setAttribute("aria-invalid", "true");
-                    valid = false;
-                } else {
-                    config.roomsErr.classList.remove("is-visible");
-                    config.roomsInput.removeAttribute("aria-invalid");
-                }
-
-                if (!valid) {
-                    const firstInvalid = [config.nameInput, config.kosInput, config.roomsInput].find(function (el) {
-                        return el.getAttribute("aria-invalid") === "true";
-                    });
-                    if (firstInvalid) firstInvalid.focus();
-                    return;
-                }
-
-                const lines = [
-                    "Halo KosinAja, saya ingin menjadwalkan *Sesi Konsultasi & Demo Langsung Website Manajemen Kos (Rp29.000)*.",
-                    "",
-                    "• Nama Pengelola: " + nameVal,
-                    "• Nama Kos & Kota: " + kosVal,
-                    "• Jumlah Kamar Aktif: " + roomsVal + " kamar",
-                    "• Estimasi Skala Paket: " + getRecommendedTierText(roomsVal),
-                    "• Waktu Sesi Pilihan: " + config.timeSelect.value
-                ];
-
-                if (config.challengeInput && config.challengeInput.value.trim()) {
-                    lines.push("• Catatan Kendala: " + config.challengeInput.value.trim());
-                }
-
-                lines.push("", "Mohon info jadwal pendamping yang tersedia. Terima kasih.");
-
-                const waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
-                config.feedbackEl.textContent =
-                    "Permintaan jadwal untuk " + kosVal + " siap dikirim. Membuka WhatsApp resmi KosinAja...";
-                config.feedbackEl.classList.add("is-visible");
-                window.open(waUrl, "_blank", "noopener,noreferrer");
-            }
-
-            document.getElementById("inlineBookingForm").addEventListener("submit", function (e) {
-                e.preventDefault();
-                handleBookingSubmit({
-                    nameInput: document.getElementById("ownerName"),
-                    nameErr: document.getElementById("ownerNameErr"),
-                    kosInput: document.getElementById("kosName"),
-                    kosErr: document.getElementById("kosNameErr"),
-                    roomsInput: document.getElementById("kosRooms"),
-                    roomsErr: document.getElementById("kosRoomsErr"),
-                    timeSelect: document.getElementById("sessionTime"),
-                    challengeInput: document.getElementById("kosChallenge"),
-                    feedbackEl: document.getElementById("inlineFormFeedback")
-                });
-            });
-
-            document.getElementById("modalBookingForm").addEventListener("submit", function (e) {
-                e.preventDefault();
-                handleBookingSubmit({
-                    nameInput: document.getElementById("modalOwnerName"),
-                    nameErr: document.getElementById("modalOwnerErr"),
-                    kosInput: document.getElementById("modalKosName"),
-                    kosErr: document.getElementById("modalKosErr"),
-                    roomsInput: document.getElementById("modalRooms"),
-                    roomsErr: document.getElementById("modalRoomsErr"),
-                    timeSelect: document.getElementById("modalTime"),
-                    challengeInput: null,
-                    feedbackEl: document.getElementById("modalFormFeedback")
-                });
             });
         })();
     </script>

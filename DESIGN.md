@@ -45,5 +45,5 @@ Dial: ENERGY 2 / RHYTHM 3 / MOTION 1
 - **Tipografi:** Kombinasi `Fraunces` untuk tajuk dan `Plus Jakarta Sans` untuk isi memisahkan hierarki cerita properti dari kontrol interaktif tanpa memakai huruf monospace bergaya terminal.
 - **Spasi:** Ruang kosong bervariasi antarbagian untuk memisahkan bagian bacaan naratif dari panel simulasi interaktif sesuai dial RHYTHM 3.
 - **Radius Sudut:** Tiga tingkat sudut tegas (`6px` untuk plakat nomor kamar dan input, `12px` untuk kartu buku/kamar, `16px` untuk panel simulasi utama) agar tidak semua elemen berbentuk kapsul.
-- **Bayangan:** Bayangan tipis hanya dipakai pada modal dialog dan papan simulasi interaktif untuk menandai lapisan yang dapat dioperasikan di atas kanvas.
-- **Ikon:** Hanya menggunakan ikon fungsional bermakna jelas (matahari/bulan untuk mode tema, pintu/kunci untuk unit kamar, tanda centang/silang untuk status verifikasi, dan WhatsApp pada tombol pengiriman jadwal).
+- **Bayangan:** Bayangan tipis hanya dipakai pada papan simulasi interaktif dan kartu tiket pendaftaran utama untuk menandai lapisan fokus di atas kanvas.
+- **Ikon:** Hanya menggunakan ikon fungsional bermakna jelas (matahari/bulan untuk mode tema, rumah/pintu untuk unit kamar, dan garis menu navigasi seluler).
